@@ -2,14 +2,14 @@
 
 Personal portfolio built to present projects, technical background and contact links.
 
-The website is a single-page Next.js application with light and dark themes, Portuguese and English content, animated sections, project previews and an optional Spotify now-playing card.
+The website is a single-page Next.js application with light and dark themes, Portuguese and English content, animated sections and project previews.
 
 ## Tech stack
 
 - Next.js and React
 - TypeScript
 - Tailwind CSS with the global stylesheet in `src/app/globals.css`
-- Node.js scripts for the local Spotify authorization flow
+- Vercel
 
 Vercel appears in the portfolio's own technology list, but this repository does not contain hosting configuration or deployment workflows. The current deployment target is therefore not defined here.
 
@@ -32,23 +32,17 @@ The available package scripts are:
 | `npm run build` | Create a production build. |
 | `npm run start` | Start the production server after a build. |
 | `npm run lint` | Run the configured Next.js lint command. |
-| `npm run spotify:auth` | Run the local Spotify authorization helper. |
-
-Spotify is optional for the rest of the portfolio. Its setup and runtime behavior are documented in [`docs/spotify.md`](docs/spotify.md).
 
 ## Project structure
 
 ```txt
 src/
-  app/          App Router entrypoints, global styles and the Spotify API route
+  app/          App Router entrypoints and global styles
   components/   Page sections and reusable UI components
-  context/      Theme, language and Spotify providers
-  data/         Portfolio content, translations and Spotify response parsing
-  lib/          Server-side Spotify integration
+  context/      Theme and language providers
+  data/         Portfolio content and translations
 
-scripts/        Local Spotify authorization helper and its tests
 public/         Images, CV files and other static assets
-docs/           Maintainer documentation
 ```
 
 The homepage is composed in `src/app/page.tsx`. Global providers are nested in `src/components/Providers.tsx`; the page sections consume those providers through the components under `src/components/`.
@@ -68,6 +62,4 @@ Theme and language preferences are stored in the browser's `localStorage`; they 
 
 ## Development notes
 
-The Spotify route reads server-side environment variables. Keep `.env.local` out of version control; `.env` and `.env.*` are ignored by `.gitignore`. Never place client secrets or refresh tokens in source files or variables exposed to the browser.
-
-The direct Node test file for the authorization helper is `scripts/spotify-auth.test.mjs`. There is currently no `npm test` script.
+There is currently no `npm test` script.
