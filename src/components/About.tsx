@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/context/lang";
-import { stack } from "@/data/content";
+import { certification, stack } from "@/data/content";
 import Reveal from "./Reveal";
 import { GradIcon } from "./Icons";
 
 export default function About() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [si, setSi] = useState(0);
   const [out, setOut] = useState(false);
 
@@ -57,15 +57,29 @@ export default function About() {
         </Reveal>
       </div>
 
-      <Reveal className="edu">
+      <Reveal className="edu edu-featured">
         <h3 className="edu-title">{t.eduTitle}</h3>
         <div className="edu-card">
           <span className="edu-icon">{GradIcon}</span>
           <div className="edu-info">
             <p className="edu-degree">{t.eduDegree}</p>
             <p className="edu-inst">{t.eduInst}</p>
+            <p className="edu-inst">{t.eduExpected}</p>
           </div>
           <span className="edu-status">{t.eduStatus}</span>
+        </div>
+      </Reveal>
+
+      <Reveal className="edu edu-featured">
+        <h3 className="edu-title">{t.certTitle}</h3>
+        <div className="edu-card edu-cert">
+          <div className="edu-info">
+            <p className="edu-degree">{certification.title}</p>
+            <p className="edu-inst">{t.certDetails}</p>
+          </div>
+          <a className="edu-download" href={certification.file} download>
+            {t.certDownload}
+          </a>
         </div>
       </Reveal>
 
@@ -84,12 +98,17 @@ export default function About() {
           <div className="stack-cat" key={cat}>
             <h4>{cat}</h4>
             <div className="stack-grid">
-              {(stack[ci] ?? []).map((item) => (
-                <div className="tech" key={item.n}>
-                  <img src={item.url} alt={item.n} className={item.dark ? "ic-adapt" : ""} loading="lazy" />
-                  <span>{item.n}</span>
-                </div>
-              ))}
+              {(stack[ci] ?? []).map((item) => {
+                const name = typeof item.n === "string" ? item.n : item.n[lang];
+                return (
+                  <div className="tech" key={name}>
+                    {item.url && (
+                      <img src={item.url} alt="" className={item.dark ? "ic-adapt" : ""} loading="lazy" />
+                    )}
+                    <span>{name}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         ))}

@@ -29,6 +29,10 @@ export interface UIStrings {
   eduDegree: string;
   eduInst: string;
   eduStatus: string;
+  eduExpected: string;
+  certTitle: string;
+  certDetails: string;
+  certDownload: string;
   langTitle: string;
   langName: string;
   langLevel: string;
@@ -60,9 +64,9 @@ export const ui: Record<Lang, UIStrings> = {
     aboutLead: "Desenvolvedor Full Stack",
     aboutParas: [
       "Meu diferencial vem de unir desenvolvimento com vivência prática em operação de negócio. Antes de programar, passei anos lidando diretamente com atendimento, estoque, controle financeiro, vendas e suporte técnico. Essa experiência me ensinou a olhar para um problema além da tela: entender o fluxo, identificar gargalos, reduzir erros e pensar em soluções que realmente funcionem no dia a dia.",
-      "Hoje analiso e desenvolvo soluções com essa mesma visão. Antes de sair codando, busco entender o contexto, quem vai usar, quais processos precisam ser melhorados e como o sistema pode ser simples de manter, evoluir e gerar valor de verdade. Gosto de construir com organização, clareza e uma estrutura bem pensada desde o início.",
+      "Hoje analiso e desenvolvo soluções com essa mesma visão. Antes de sair codando, busco entender o contexto, quem vai usar, quais processos precisam ser melhorados e como o sistema pode ser simples de manter, evoluir e gerar valor de verdade. Aplico testes automatizados, integração contínua e práticas de segurança em projetos web e APIs.",
     ],
-    aboutCats: ["Backend", "Frontend", "Dados & Infra", "Ferramentas"],
+    aboutCats: ["Backend", "Frontend", "Dados & Infra", "Ferramentas", "APIs e segurança", "Qualidade de software"],
     focus: [
       { h: "Sistemas & APIs", p: "Estruturação de sistemas, regras de negócio e integrações pensadas para funcionar bem hoje e continuar evoluindo depois." },
       { h: "Automação", p: "Desenvolvimento de soluções que conectam ferramentas, reduzem trabalho manual e tornam a operação mais ágil." },
@@ -80,12 +84,16 @@ export const ui: Record<Lang, UIStrings> = {
       "Comunicação",
     ],
     eduTitle: "Formação",
-    eduDegree: "Sistemas de Informação",
+    eduDegree: "Bacharelado em Sistemas de Informação",
     eduInst: "PUC Minas · Betim, MG",
     eduStatus: "Cursando",
+    eduExpected: "Conclusão prevista em dezembro de 2028",
+    certTitle: "Certificação",
+    certDetails: "BSTQB · Dezembro de 2026",
+    certDownload: "Baixar certificado (PDF)",
     langTitle: "Idiomas",
     langName: "Inglês",
-    langLevel: "Leitura e compreensão avançadas, conversação intermediária",
+    langLevel: "Leitura e escrita técnicas avançadas, conversação intermediária",
     contactTitle: "Contato",
     contactLead: "Vamos conversar? Me mande um email ou me chame no LinkedIn para nos falarmos melhor.",
     contactEmailBtn: "Enviar um email",
@@ -112,9 +120,9 @@ export const ui: Record<Lang, UIStrings> = {
     aboutLead: "Full Stack Developer",
     aboutParas: [
       "What sets me apart is combining development with hands-on experience running a business operation. Before coding, I spent years dealing directly with customer service, inventory, finances, sales and technical support. That experience taught me to look at a problem beyond the screen: understanding the flow, spotting bottlenecks, reducing errors and thinking of solutions that actually work day to day.",
-      "Today I analyze and build solutions with that same mindset. Before jumping into code, I work to understand the context, who will use it, which processes need improving and how the system can be simple to maintain, evolve and deliver real value. I like to build with organization, clarity and a well-thought structure from the start.",
+      "Today I analyze and build solutions with that same mindset. Before jumping into code, I work to understand the context, who will use it, which processes need improving and how the system can be simple to maintain, evolve and deliver real value. I apply automated testing, continuous integration, and security practices to web projects and APIs.",
     ],
-    aboutCats: ["Backend", "Frontend", "Data & Infra", "Tools"],
+    aboutCats: ["Backend", "Frontend", "Data & Infra", "Tools", "APIs & Security", "Software Quality"],
     focus: [
       { h: "Systems & APIs", p: "Structuring systems, business rules and integrations designed to work well today and keep evolving later." },
       { h: "Automation", p: "Building solutions that connect tools, cut manual work and make the operation more agile." },
@@ -132,12 +140,16 @@ export const ui: Record<Lang, UIStrings> = {
       "Communication",
     ],
     eduTitle: "Education",
-    eduDegree: "Information Systems",
+    eduDegree: "Bachelor’s in Information Systems",
     eduInst: "PUC Minas · Betim, BR",
     eduStatus: "In progress",
+    eduExpected: "Expected graduation in December 2028",
+    certTitle: "Certification",
+    certDetails: "BSTQB · December 2026",
+    certDownload: "Download certificate (PDF)",
     langTitle: "Languages",
     langName: "English",
-    langLevel: "Advanced reading and comprehension, intermediate speaking",
+    langLevel: "Advanced technical reading and writing, intermediate conversation",
     contactTitle: "Contact",
     contactLead: "Let's talk? Send me an email or reach out on LinkedIn and we can chat.",
     contactEmailBtn: "Send an email",
@@ -175,6 +187,7 @@ export interface Project {
   categories: Exclude<CategoryId, "all">[];
   repo: string;
   site?: string;
+  ci?: string;
   status: "dev" | "done";
   image?: string;
   pt: ProjectLocale;
@@ -188,9 +201,10 @@ export const projects: Project[] = [
     tags: ["ASP.NET Core", "React", "TypeScript", "PostgreSQL", "Docker"],
     categories: ["web", "backend"],
     repo: "https://github.com/DanielMeirelesSi/orderflow",
+    ci: "https://github.com/DanielMeirelesSi/orderflow/actions/workflows/ci.yml",
     status: "dev",
-    pt: { desc: "Sistema web de catálogo e reservas de estoque, com cadastro por SKU, controle de saldos e histórico de movimentações. O backend usa um monólito modular com transações para evitar reservas acima do saldo disponível." },
-    en: { desc: "Web app for product catalogs and stock reservations, with SKU-based product registration, stock balances, and movement history. Its modular monolith backend uses transactions to prevent reservations from exceeding available stock." },
+    pt: { desc: "Sistema de catálogo e reservas de estoque com controle transacional de saldos. A CI no GitHub Actions roda testes unitários, de interface e de integração com PostgreSQL, e exige que backend e frontend passem na verificação." },
+    en: { desc: "Product catalog and stock reservation app with transactional inventory updates. GitHub Actions CI runs unit, UI, and PostgreSQL integration tests and requires both backend and frontend checks to pass." },
   },
     {
     id: "mediadownloader",
@@ -317,8 +331,8 @@ export const projects: Project[] = [
 ];
 
 export interface Tech {
-  n: string;
-  url: string;
+  n: string | Record<Lang, string>;
+  url?: string;
   dark?: boolean;
 }
 
@@ -332,12 +346,16 @@ export const stack: Tech[][] = [
     { n: "Java", url: ICON("java") },
     { n: "Spring Boot", url: ICON("spring") },
     { n: "Node.js", url: ICON("nodejs") },
+    { n: "Express", url: ICON("express"), dark: true },
     { n: "NestJS", url: ICON("nestjs") },
     { n: "Python", url: ICON("python") },
     { n: "FastAPI", url: ICON("fastapi") },
   ],
   [
     { n: "React", url: ICON("react") },
+    { n: "Next.js", url: ICON("nextjs"), dark: true },
+    { n: "Vite", url: ICON("vitejs") },
+    { n: "Tailwind CSS", url: ICON("tailwindcss") },
     { n: "JavaScript", url: ICON("javascript") },
     { n: "TypeScript", url: ICON("typescript") },
     { n: "HTML5", url: ICON("html5") },
@@ -348,6 +366,8 @@ export const stack: Tech[][] = [
     { n: "MySQL", url: ICON("mysql") },
     { n: "PostgreSQL", url: ICON("postgresql") },
     { n: "MongoDB", url: ICON("mongodb") },
+    { n: "Entity Framework Core", url: ICON("entityframeworkcore") },
+    { n: "Mongoose", url: ICON("mongoose") },
     { n: "Docker", url: ICON("docker") },
     { n: "NGINX", url: ICON("nginx") },
     { n: "Linux", url: ICON("linux") },
@@ -355,10 +375,32 @@ export const stack: Tech[][] = [
   [
     { n: "Git", url: ICON("git") },
     { n: "GitHub", url: ICON("github"), dark: true },
+    { n: "GitHub Actions", url: ICON("githubactions") },
+    { n: "Swagger / OpenAPI", url: ICON("swagger") },
     { n: "Postman", url: ICON("postman") },
     { n: "Vercel", url: ICON("vercel"), dark: true },
   ],
+  [
+    { n: { pt: "APIs REST", en: "REST APIs" } },
+    { n: "Webhooks" },
+    { n: "JWT" },
+    { n: "OAuth 2.0" },
+    { n: { pt: "Isolamento de dados", en: "Data isolation" } },
+  ],
+  [
+    { n: { pt: "Testes unitários", en: "Unit testing" } },
+    { n: { pt: "Testes de integração", en: "Integration testing" } },
+    { n: { pt: "Testes de interface", en: "UI testing" } },
+    { n: { pt: "Testes de regressão", en: "Regression testing" } },
+    { n: "JUnit", url: ICON("junit") },
+    { n: "Mockito" },
+  ],
 ];
+
+export const certification = {
+  title: "ISTQB Certified Tester Foundation Level (CTFL) 4.0",
+  file: "/Certified_Tester_Foundation.pdf",
+};
 
 export const socials = {
   email: "daniel.meireles.pro@gmail.com",

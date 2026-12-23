@@ -231,7 +231,7 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 1
 .pcard-desc { font-size: 14px; line-height: 1.55; color: var(--gray); flex: 1; }
 .ptags { display: flex; flex-wrap: wrap; gap: 7px; }
 .ptag { font-size: 12.5px; font-weight: 500; color: var(--ink); border: 1px solid var(--hair); border-radius: 7px; padding: 4px 10px; }
-.pcard-links { display: flex; gap: 20px; padding-top: 14px; margin-top: 2px; border-top: 1px solid var(--hair); }
+.pcard-links { display: flex; flex-wrap: wrap; gap: 10px 20px; padding-top: 14px; margin-top: 2px; border-top: 1px solid var(--hair); }
 .pcard-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; transition: opacity 0.2s ease; }
 .pcard-link svg { width: 17px; height: 17px; }
 .pcard-link.repo { color: var(--ink); }
@@ -300,6 +300,7 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 1
 .edu { margin-top: clamp(20px, 1vw, 18px); }
 .edu + .edu { margin-top: clamp(14px, 1.6vw, 20px); }
 .edu-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 14px; }
+.edu-featured .edu-title { font-size: clamp(23px, 2.5vw, 28px); font-weight: 700; color: var(--accent); }
 .edu-card {
   display: flex; align-items: center; gap: 18px; padding: 20px 22px;
   border: 1px solid var(--hair); border-radius: 16px; background: var(--panel); position: relative; overflow: hidden;
@@ -319,6 +320,14 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 1
   margin-left: auto; flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 6px 13px; border-radius: 999px;
 }
+
+.edu-cert { flex-wrap: wrap; }
+.edu-cert .edu-info { flex: 1 1 240px; }
+.edu-download {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-size: 14px; font-weight: 600;
+}
+.edu-download:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
 .stack {
   position: relative; overflow: hidden; margin-top: clamp(40px, 5vw, 64px);
@@ -350,6 +359,7 @@ html[data-theme="dark"] .tech img.ic-adapt { filter: invert(1) brightness(1.6); 
 
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .edu-featured .edu-card { flex-wrap: wrap; gap: 12px; padding: 16px; }
   .about-media { order: -1; align-items: flex-start; }
   .about-photo { width: 200px; }
   .skills-rot { align-items: flex-start; text-align: left; }

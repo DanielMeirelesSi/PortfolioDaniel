@@ -106,6 +106,11 @@ export default function Projects() {
                       {GitHubIcon} {t.repoLabel}
                     </a>
                   )}
+                  {p.ci && (
+                    <a className="pcard-link site" href={p.ci} target="_blank" rel="noopener noreferrer">
+                      {ExternalIcon} GitHub Actions
+                    </a>
+                  )}
                 </div>
               </div>
             </Reveal>
