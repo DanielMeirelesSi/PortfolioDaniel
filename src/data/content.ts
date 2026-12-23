@@ -169,7 +169,7 @@ export interface ProjectLocale {
 }
 
 export interface Project {
-  id: "kmcontrol" | "maisgrana" | "cinema" | "atelie" | "internal" | "banqueiro" | "mmoveis" | "emailagent" | "mediadownloader" | "serviceorder" | "estacionamento";
+  id: "kmcontrol" | "maisgrana" | "cinema" | "atelie" | "internal" | "banqueiro" | "mmoveis" | "emailagent" | "mediadownloader" | "serviceorder" | "estacionamento" | "orderflow";
   title: string;
   tags: string[];
   categories: Exclude<CategoryId, "all">[];
@@ -182,6 +182,16 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "orderflow",
+    title: "OrderFlow",
+    tags: ["ASP.NET Core", "React", "TypeScript", "PostgreSQL", "Docker"],
+    categories: ["web", "backend"],
+    repo: "https://github.com/DanielMeirelesSi/orderflow",
+    status: "dev",
+    pt: { desc: "Sistema web de catálogo e reservas de estoque, com cadastro por SKU, controle de saldos e histórico de movimentações. O backend usa um monólito modular com transações para evitar reservas acima do saldo disponível." },
+    en: { desc: "Web app for product catalogs and stock reservations, with SKU-based product registration, stock balances, and movement history. Its modular monolith backend uses transactions to prevent reservations from exceeding available stock." },
+  },
     {
     id: "mediadownloader",
     title: "Media Downloader",

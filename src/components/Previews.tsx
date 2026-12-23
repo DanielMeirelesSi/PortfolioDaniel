@@ -1,6 +1,29 @@
 import type { Project } from "@/data/content";
 
 export default function Preview({ id }: { id: Project["id"] }) {
+  if (id === "orderflow") {
+    return (
+      <div className="pv">
+        <div className="pv-top">
+          <span className="lbl">Catalog &amp; Inventory</span>
+        </div>
+        <div className="pv-body">
+          <div className="pv-api">
+            <div className="pv-row">
+              <span className="pv-m">POST</span> /api/products
+            </div>
+            <div className="pv-row">
+              <span className="pv-m g">GET</span> /api/inventory/products/{"{id}"}
+            </div>
+            <div className="pv-row">
+              <span className="pv-m">POST</span> /api/inventory/products/{"{id}"}/receipts
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (id === "kmcontrol") {
     return (
       <div className="pv">
