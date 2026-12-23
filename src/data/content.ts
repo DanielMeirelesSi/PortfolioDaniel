@@ -60,6 +60,9 @@ export interface UIStrings {
   langTitle: string;
   langName: string;
   langSkills: { label: string; level: string; score: number }[];
+  caseBack: string;
+  caseCi: string;
+  caseMore: string;
   skillsTitle: string;
   skillsSub: string;
   skillsFilter: string;
@@ -138,6 +141,9 @@ export const ui: Record<Lang, UIStrings> = {
       { label: "Leitura e escrita técnicas", level: "Avançado", score: 3 },
       { label: "Conversação", level: "Intermediário", score: 2 },
     ],
+    caseBack: "Voltar aos projetos",
+    caseCi: "Execuções da CI",
+    caseMore: "Ver outros projetos",
     skillsTitle: "Competências técnicas",
     skillsSub: "Escolha um projeto para ver o que foi usado nele.",
     skillsFilter: "Destacar por projeto",
@@ -214,6 +220,9 @@ export const ui: Record<Lang, UIStrings> = {
       { label: "Technical reading and writing", level: "Advanced", score: 3 },
       { label: "Conversation", level: "Intermediate", score: 2 },
     ],
+    caseBack: "Back to projects",
+    caseCi: "CI runs",
+    caseMore: "See other projects",
     skillsTitle: "Technical skills",
     skillsSub: "Pick a project to see what was used in it.",
     skillsFilter: "Highlight by project",
@@ -356,6 +365,206 @@ export const projects: Project[] = [
       title: "Media Downloader",
       desc: "One media file can have dozens of nearly identical formats. The API groups equivalents, shows only useful options and checks the choice before downloading.",
       imageAlt: "Media Downloader home screen with a field to paste the link",
+    },
+  },
+];
+
+export type CaseBlock =
+  | { type: "flow"; items: { title: string; text: string }[] }
+  | { type: "decisions"; items: { title: string; text: string; noteLabel: string; note: string }[] }
+  | { type: "code"; label: string; before: string; highlight: string; after: string }
+  | { type: "bars"; items: { label: string; value: number }[] }
+  | { type: "pipeline"; label: string; steps: string[] };
+
+export interface CaseSection {
+  title: string;
+  text?: string;
+  blocks?: CaseBlock[];
+}
+
+export interface CaseLocale {
+  title: string;
+  summary: string;
+  sections: CaseSection[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  name: string;
+  repo: string;
+  ci?: string;
+  pt: CaseLocale;
+  en: CaseLocale;
+}
+
+const reservationCode = {
+  before: `var affected = await db.Stock
+  .Where(s => s.ProductId == product
+    && `,
+  highlight: "s.Physical - s.Reserved >= quantity",
+  after: `)
+  .ExecuteUpdateAsync(setters => setters
+    .SetProperty(s => s.Reserved,
+      s => s.Reserved + quantity), ct);
+
+if (affected != 1)
+  throw new InventoryFault(409,
+    "Insufficient available stock.");`,
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "orderflow",
+    name: "OrderFlow",
+    repo: "https://github.com/DanielMeirelesSi/orderflow",
+    ci: "https://github.com/DanielMeirelesSi/orderflow/actions/workflows/ci.yml",
+    pt: {
+      title: "Como o OrderFlow evita reservar o mesmo item duas vezes",
+      summary: "Catálogo e reservas de estoque com ASP.NET Core, React e PostgreSQL. Em desenvolvimento.",
+      sections: [
+        {
+          title: "O problema",
+          text: "Consultar o saldo e atualizar depois parece correto, mas deixa um intervalo. Duas requisições podem ler o mesmo valor, e as duas acreditam que ainda há um item. A rede traz outro risco: sem resposta, o cliente tenta de novo e pode repetir a operação.",
+        },
+        {
+          title: "A estrutura",
+          text: "Um monólito modular. Catálogo e estoque têm limites próprios, mas compartilham o banco, o que permite manter tudo na mesma transação.",
+          blocks: [
+            {
+              type: "flow",
+              items: [
+                { title: "React", text: "Interface e recuperação de falhas" },
+                { title: "Servidor Node.js", text: "Arquivos estáticos e proxy" },
+                { title: "API ASP.NET Core", text: "Módulos Catalog e Inventory" },
+                { title: "PostgreSQL", text: "Transações e restrições" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "As decisões",
+          blocks: [
+            {
+              type: "decisions",
+              items: [
+                {
+                  title: "Atualização condicional",
+                  text: "A checagem do saldo e a reserva acontecem no mesmo comando. Se nenhuma linha mudou, não havia saldo.",
+                  noteLabel: "Alternativa:",
+                  note: "bloquear a linha com SELECT FOR UPDATE. Funciona, mas exige mais um passo e cuidado com a ordem dos bloqueios.",
+                },
+                {
+                  title: "Chave de idempotência",
+                  text: "Repetir a operação com a mesma chave devolve a resposta original. A mesma chave com outros dados é recusada.",
+                  noteLabel: "Custo:",
+                  note: "as chaves ficam guardadas e ainda não há rotina de limpeza.",
+                },
+                {
+                  title: "Uma transação para tudo",
+                  text: "Saldo, reserva, histórico e resposta são gravados juntos. Se algo falha, nada fica pela metade.",
+                  noteLabel: "Limite:",
+                  note: "a garantia vale para um banco compartilhado. Separar os módulos pediria outra decisão.",
+                },
+              ],
+            },
+            { type: "code", label: "Trecho do código da reserva", ...reservationCode },
+          ],
+        },
+        {
+          title: "Como foi testado",
+          text: "Um dos testes coloca 16 reservas disputando uma unidade no PostgreSQL. O resultado esperado é uma confirmação e 15 recusas. No total, são 149 testes.",
+          blocks: [
+            {
+              type: "bars",
+              items: [
+                { label: "API com PostgreSQL real", value: 71 },
+                { label: "Regras de domínio", value: 44 },
+                { label: "Interface React", value: 27 },
+                { label: "Servidor Node.js", value: 7 },
+              ],
+            },
+            { type: "pipeline", label: "Etapas da CI", steps: ["Backend", "Frontend", "CI / Required"] },
+          ],
+        },
+        {
+          title: "O que ainda falta",
+          text: "Autenticação, limite de requisições, ciclo de pedidos e pagamentos. Por isso o projeto roda localmente e ainda não está aberto ao público.",
+        },
+      ],
+    },
+    en: {
+      title: "How OrderFlow avoids reserving the same item twice",
+      summary: "Catalog and stock reservations with ASP.NET Core, React and PostgreSQL. In development.",
+      sections: [
+        {
+          title: "The problem",
+          text: "Reading the balance and updating it later looks right, but leaves a gap. Two requests can read the same value and both believe an item is left. The network adds another risk: without a response, the client retries and may repeat the operation.",
+        },
+        {
+          title: "The structure",
+          text: "A modular monolith. Catalog and inventory have their own boundaries but share the database, which keeps everything in one transaction.",
+          blocks: [
+            {
+              type: "flow",
+              items: [
+                { title: "React", text: "Interface and failure recovery" },
+                { title: "Node.js server", text: "Static files and proxy" },
+                { title: "ASP.NET Core API", text: "Catalog and Inventory modules" },
+                { title: "PostgreSQL", text: "Transactions and constraints" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "The decisions",
+          blocks: [
+            {
+              type: "decisions",
+              items: [
+                {
+                  title: "Conditional update",
+                  text: "The balance check and the reservation happen in the same command. If no row changed, there was no stock.",
+                  noteLabel: "Alternative:",
+                  note: "lock the row with SELECT FOR UPDATE. It works, but adds a step and requires care with lock order.",
+                },
+                {
+                  title: "Idempotency key",
+                  text: "Repeating the operation with the same key returns the original response. The same key with different data is rejected.",
+                  noteLabel: "Cost:",
+                  note: "keys are stored and there is no cleanup routine yet.",
+                },
+                {
+                  title: "One transaction for everything",
+                  text: "Balance, reservation, history and response are saved together. If something fails, nothing is left half done.",
+                  noteLabel: "Limit:",
+                  note: "the guarantee holds for a shared database. Splitting the modules would need a new decision.",
+                },
+              ],
+            },
+            { type: "code", label: "Reservation code excerpt", ...reservationCode },
+          ],
+        },
+        {
+          title: "How it was tested",
+          text: "One test puts 16 reservations in a race for one unit in PostgreSQL. The expected result is one confirmation and 15 rejections. There are 149 tests in total.",
+          blocks: [
+            {
+              type: "bars",
+              items: [
+                { label: "API on real PostgreSQL", value: 71 },
+                { label: "Domain rules", value: 44 },
+                { label: "React interface", value: 27 },
+                { label: "Node.js server", value: 7 },
+              ],
+            },
+            { type: "pipeline", label: "CI steps", steps: ["Backend", "Frontend", "CI / Required"] },
+          ],
+        },
+        {
+          title: "What is still missing",
+          text: "Authentication, rate limiting, the order cycle and payments. That is why the project runs locally and is not open to the public yet.",
+        },
+      ],
     },
   },
 ];
