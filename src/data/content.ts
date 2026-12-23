@@ -55,12 +55,15 @@ export interface UIStrings {
   aboutTitle: string;
   aboutLead: string;
   aboutParas: string[];
-  aboutCats: string[];
   timelineTitle: string;
   certLabel: string;
   langTitle: string;
   langName: string;
   langSkills: { label: string; level: string; score: number }[];
+  skillsTitle: string;
+  skillsSub: string;
+  skillsFilter: string;
+  skillsAll: string;
   contactTitle: string;
   contactLead: string;
   contactEmailBtn: string;
@@ -136,7 +139,10 @@ export const ui: Record<Lang, UIStrings> = {
       { label: "Leitura e escrita técnicas", level: "Avançado", score: 3 },
       { label: "Conversação", level: "Intermediário", score: 2 },
     ],
-    aboutCats: ["Backend", "Frontend", "Dados & Infra", "Ferramentas", "APIs e segurança", "Qualidade de software"],
+    skillsTitle: "Competências técnicas",
+    skillsSub: "Escolha um projeto para ver o que foi usado nele.",
+    skillsFilter: "Destacar por projeto",
+    skillsAll: "Todas",
     contactTitle: "Contato",
     contactLead: "Vamos conversar? Me mande um email ou me chame no LinkedIn para nos falarmos melhor.",
     contactEmailBtn: "Enviar um email",
@@ -210,7 +216,10 @@ export const ui: Record<Lang, UIStrings> = {
       { label: "Technical reading and writing", level: "Advanced", score: 3 },
       { label: "Conversation", level: "Intermediate", score: 2 },
     ],
-    aboutCats: ["Backend", "Frontend", "Data & Infra", "Tools", "APIs & Security", "Software Quality"],
+    skillsTitle: "Technical skills",
+    skillsSub: "Pick a project to see what was used in it.",
+    skillsFilter: "Highlight by project",
+    skillsAll: "All",
     contactTitle: "Contact",
     contactLead: "Let's talk? Send me an email or reach out on LinkedIn and we can chat.",
     contactEmailBtn: "Send an email",
@@ -354,71 +363,110 @@ export const projects: Project[] = [
   },
 ];
 
+export type SkillProject = "orderflow" | Project["id"];
+
+export const skillProjects: { id: SkillProject; pt: string; en: string }[] = [
+  { id: "orderflow", pt: "OrderFlow", en: "OrderFlow" },
+  { id: "serviceorder", pt: "ServiceOrder", en: "ServiceOrder" },
+  { id: "emailagent", pt: "Assistente de Email", en: "Email Assistant" },
+  { id: "maisgrana", pt: "+Grana", en: "+Grana" },
+  { id: "mediadownloader", pt: "Media Downloader", en: "Media Downloader" },
+];
+
 export interface Tech {
   n: string | Record<Lang, string>;
-  url?: string;
+  icon?: string;
   dark?: boolean;
+  usedIn: SkillProject[];
 }
 
-const ICON = (name: string, variant = "original") =>
-  `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-${variant}.svg`;
+export interface TechGroup {
+  pt: string;
+  en: string;
+  items: Tech[];
+}
 
-export const stack: Tech[][] = [
-  [
-    { n: "C#", url: ICON("csharp") },
-    { n: "ASP.NET Core", url: ICON("dotnetcore") },
-    { n: "Java", url: ICON("java") },
-    { n: "Spring Boot", url: ICON("spring") },
-    { n: "Node.js", url: ICON("nodejs") },
-    { n: "Express", url: ICON("express"), dark: true },
-    { n: "NestJS", url: ICON("nestjs") },
-    { n: "Python", url: ICON("python") },
-    { n: "FastAPI", url: ICON("fastapi") },
-  ],
-  [
-    { n: "React", url: ICON("react") },
-    { n: "Next.js", url: ICON("nextjs"), dark: true },
-    { n: "Vite", url: ICON("vitejs") },
-    { n: "Tailwind CSS", url: ICON("tailwindcss") },
-    { n: "JavaScript", url: ICON("javascript") },
-    { n: "TypeScript", url: ICON("typescript") },
-    { n: "HTML5", url: ICON("html5") },
-    { n: "CSS3", url: ICON("css3") },
-    { n: "Bootstrap", url: ICON("bootstrap") },
-  ],
-  [
-    { n: "MySQL", url: ICON("mysql") },
-    { n: "PostgreSQL", url: ICON("postgresql") },
-    { n: "MongoDB", url: ICON("mongodb") },
-    { n: "Entity Framework Core", url: ICON("entityframeworkcore") },
-    { n: "Mongoose", url: ICON("mongoose") },
-    { n: "Docker", url: ICON("docker") },
-    { n: "NGINX", url: ICON("nginx") },
-    { n: "Linux", url: ICON("linux") },
-  ],
-  [
-    { n: "Git", url: ICON("git") },
-    { n: "GitHub", url: ICON("github"), dark: true },
-    { n: "GitHub Actions", url: ICON("githubactions") },
-    { n: "Swagger / OpenAPI", url: ICON("swagger") },
-    { n: "Postman", url: ICON("postman") },
-    { n: "Vercel", url: ICON("vercel"), dark: true },
-  ],
-  [
-    { n: { pt: "APIs REST", en: "REST APIs" } },
-    { n: "Webhooks" },
-    { n: "JWT" },
-    { n: "OAuth 2.0" },
-    { n: { pt: "Isolamento de dados", en: "Data isolation" } },
-  ],
-  [
-    { n: { pt: "Testes unitários", en: "Unit testing" } },
-    { n: { pt: "Testes de integração", en: "Integration testing" } },
-    { n: { pt: "Testes de interface", en: "UI testing" } },
-    { n: { pt: "Testes de regressão", en: "Regression testing" } },
-    { n: "JUnit", url: ICON("junit") },
-    { n: "Mockito" },
-  ],
+export const stack: TechGroup[] = [
+  {
+    pt: "Backend",
+    en: "Backend",
+    items: [
+      { n: "C#", icon: "/icons/csharp.svg", usedIn: ["orderflow"] },
+      { n: "ASP.NET Core", icon: "/icons/dotnetcore.svg", usedIn: ["orderflow"] },
+      { n: "Java", icon: "/icons/java.svg", usedIn: ["serviceorder"] },
+      { n: "Spring Boot", icon: "/icons/spring.svg", usedIn: ["serviceorder"] },
+      { n: "Node.js", icon: "/icons/nodejs.svg", usedIn: ["orderflow", "emailagent", "maisgrana"] },
+      { n: "Express", icon: "/icons/express.svg", dark: true, usedIn: ["emailagent"] },
+      { n: "NestJS", icon: "/icons/nestjs.svg", usedIn: ["maisgrana"] },
+      { n: "Python", icon: "/icons/python.svg", usedIn: ["mediadownloader"] },
+      { n: "FastAPI", icon: "/icons/fastapi.svg", usedIn: ["mediadownloader"] },
+    ],
+  },
+  {
+    pt: "Frontend",
+    en: "Frontend",
+    items: [
+      { n: "React", icon: "/icons/react.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "Next.js", icon: "/icons/nextjs.svg", dark: true, usedIn: [] },
+      { n: "Vite", icon: "/icons/vitejs.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "Tailwind CSS", icon: "/icons/tailwindcss.svg", usedIn: [] },
+      { n: "JavaScript", icon: "/icons/javascript.svg", usedIn: ["orderflow", "emailagent"] },
+      { n: "TypeScript", icon: "/icons/typescript.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "HTML5", icon: "/icons/html5.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "CSS3", icon: "/icons/css3.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "Bootstrap", icon: "/icons/bootstrap.svg", usedIn: [] },
+    ],
+  },
+  {
+    pt: "Dados e infraestrutura",
+    en: "Data and infrastructure",
+    items: [
+      { n: "PostgreSQL", icon: "/icons/postgresql.svg", usedIn: ["orderflow", "serviceorder"] },
+      { n: "MySQL", icon: "/icons/mysql.svg", usedIn: [] },
+      { n: "MongoDB", icon: "/icons/mongodb.svg", usedIn: ["maisgrana"] },
+      { n: "Entity Framework Core", icon: "/icons/entityframeworkcore.svg", usedIn: ["orderflow"] },
+      { n: "Mongoose", icon: "/icons/mongoose.svg", usedIn: ["maisgrana"] },
+      { n: "Docker", icon: "/icons/docker.svg", usedIn: ["orderflow", "maisgrana", "mediadownloader"] },
+      { n: "NGINX", icon: "/icons/nginx.svg", usedIn: ["maisgrana"] },
+      { n: "Linux", icon: "/icons/linux.svg", usedIn: [] },
+    ],
+  },
+  {
+    pt: "Qualidade de software",
+    en: "Software quality",
+    items: [
+      { n: { pt: "Testes unitários", en: "Unit tests" }, usedIn: ["orderflow", "serviceorder", "mediadownloader"] },
+      { n: { pt: "Testes de integração", en: "Integration tests" }, usedIn: ["orderflow"] },
+      { n: { pt: "Testes de interface", en: "UI tests" }, usedIn: ["orderflow"] },
+      { n: { pt: "Testes de regressão", en: "Regression tests" }, usedIn: ["orderflow"] },
+      { n: "JUnit", icon: "/icons/junit.svg", usedIn: ["serviceorder"] },
+      { n: "Mockito", usedIn: ["serviceorder"] },
+      { n: "pytest", icon: "/icons/pytest.svg", usedIn: ["mediadownloader"] },
+    ],
+  },
+  {
+    pt: "APIs e segurança",
+    en: "APIs and security",
+    items: [
+      { n: { pt: "APIs REST", en: "REST APIs" }, usedIn: ["orderflow", "serviceorder", "emailagent", "maisgrana", "mediadownloader"] },
+      { n: "Webhooks", usedIn: ["emailagent"] },
+      { n: "JWT", usedIn: ["maisgrana"] },
+      { n: "OAuth 2.0", usedIn: ["emailagent"] },
+      { n: { pt: "Isolamento de dados", en: "Data isolation" }, usedIn: ["maisgrana"] },
+    ],
+  },
+  {
+    pt: "Ferramentas",
+    en: "Tools",
+    items: [
+      { n: "Git", icon: "/icons/git.svg", usedIn: ["orderflow", "serviceorder", "emailagent", "maisgrana", "mediadownloader"] },
+      { n: "GitHub", icon: "/icons/github.svg", dark: true, usedIn: ["orderflow", "serviceorder", "emailagent", "maisgrana", "mediadownloader"] },
+      { n: "GitHub Actions", icon: "/icons/githubactions.svg", usedIn: ["orderflow"] },
+      { n: "Swagger / OpenAPI", icon: "/icons/swagger.svg", usedIn: ["orderflow"] },
+      { n: "Postman", icon: "/icons/postman.svg", usedIn: [] },
+      { n: "Vercel", icon: "/icons/vercel.svg", dark: true, usedIn: [] },
+    ],
+  },
 ];
 
 export interface TimelineLocale {
