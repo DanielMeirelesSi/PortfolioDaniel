@@ -7,8 +7,13 @@ export interface FocusItem {
 
 export interface UIStrings {
   nav: string[];
-  rolePrefix: string;
-  roleWords: string[];
+  navLabel: string;
+  themeLabel: string;
+  langLabel: string;
+  heroRole: string;
+  heroIntro: string;
+  heroProjects: string;
+  heroResume: string;
   projectsTitle: string;
   projectsSub: string;
   contactCta: string;
@@ -47,9 +52,15 @@ export interface UIStrings {
 
 export const ui: Record<Lang, UIStrings> = {
   pt: {
-    nav: ["Projetos", "Sobre", "Contato", "CV"],
-    rolePrefix: "Desenvolvedor de",
-    roleWords: ["Sistemas", "APIs", "Automações", "Soluções"],
+    nav: ["Projetos", "Sobre", "Competências", "Contato"],
+    navLabel: "Principal",
+    themeLabel: "Mudar tema",
+    langLabel: "Mudar idioma",
+    heroRole: "Desenvolvedor Full Stack com foco em qualidade de software",
+    heroIntro:
+      "Desenvolvo aplicações web, APIs e integrações, cuidando do que o usuário vê e do que não pode falhar por trás.",
+    heroProjects: "Ver projetos",
+    heroResume: "Currículo",
     projectsTitle: "Projetos",
     projectsSub:
       "Aqui, você encontra uma seleção de projetos variados que já desenvolvi e venho desenvolvendo atualmente.",
@@ -103,9 +114,15 @@ export const ui: Record<Lang, UIStrings> = {
     contactFreela: "Também estou disponível para projetos freelancer.",
   },
   en: {
-    nav: ["Work", "About", "Contact", "CV"],
-    rolePrefix: "Developer of",
-    roleWords: ["Systems", "APIs", "Automation", "Solutions"],
+    nav: ["Projects", "About", "Skills", "Contact"],
+    navLabel: "Main",
+    themeLabel: "Change theme",
+    langLabel: "Change language",
+    heroRole: "Full Stack Developer focused on software quality",
+    heroIntro:
+      "I build web applications, APIs and integrations, taking care of what users see and what cannot fail behind it.",
+    heroProjects: "View projects",
+    heroResume: "Resume",
     projectsTitle: "Work",
     projectsSub:
       "Here, you’ll find a curated selection of projects I’ve developed and continue to improve.",
@@ -159,6 +176,22 @@ export const ui: Record<Lang, UIStrings> = {
     contactFreela: "I'm also available for freelance projects.",
   },
 };
+
+export const ticker = [
+  "C#",
+  "ASP.NET Core",
+  "Java",
+  "Spring Boot",
+  "Node.js",
+  "NestJS",
+  "Python",
+  "React",
+  "TypeScript",
+  "PostgreSQL",
+  "MongoDB",
+  "Docker",
+  "GitHub Actions",
+];
 
 export type CategoryId = "all" | "web" | "backend" | "client" | "ai";
 

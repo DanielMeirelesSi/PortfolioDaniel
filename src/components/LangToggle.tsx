@@ -3,12 +3,12 @@
 import { useLang } from "@/context/lang";
 
 export default function LangToggle() {
-  const { lang, toggle } = useLang();
+  const { lang, toggle, t } = useLang();
+
   return (
-    <button className="lang" aria-label="Mudar idioma" onClick={toggle}>
-      <b>{lang.toUpperCase()}</b>
-      <span className="sep">/</span>
-      <span>{lang === "pt" ? "EN" : "PT"}</span>
+    <button type="button" aria-label={t.langLabel} onClick={toggle}>
+      <span className={lang === "pt" ? "on" : undefined}>PT</span>/
+      <span className={lang === "en" ? "on" : undefined}>EN</span>
     </button>
   );
 }
