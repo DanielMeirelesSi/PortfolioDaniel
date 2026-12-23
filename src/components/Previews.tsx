@@ -1,29 +1,92 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/context/lang";
 import type { Project } from "@/data/content";
 
-export default function Preview({ id }: { id: Project["id"] }) {
-  if (id === "orderflow") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Catalog &amp; Inventory</span>
+type Result = "" | "ok" | "no";
+
+interface Race {
+  phase: "idle" | "sending" | "safe" | "race";
+  a: Result;
+  b: Result;
+  stock: number;
+}
+
+const IDLE: Race = { phase: "idle", a: "", b: "", stock: 1 };
+
+export function RaceDemo() {
+  const { t, lang } = useLang();
+  const d = t.raceDemo;
+  const [controlled, setControlled] = useState(false);
+  const [race, setRace] = useState(IDLE);
+  const timer = useRef<number>();
+
+  const reset = () => {
+    window.clearTimeout(timer.current);
+    setRace(IDLE);
+  };
+
+  useEffect(() => {
+    setRace(IDLE);
+    return () => window.clearTimeout(timer.current);
+  }, [lang]);
+
+  const selectMode = (value: boolean) => {
+    setControlled(value);
+    reset();
+  };
+
+  const send = () => {
+    if (race.phase === "sending") return;
+    setRace({ ...IDLE, phase: "sending" });
+    timer.current = window.setTimeout(() => {
+      if (!controlled) {
+        setRace({ phase: "race", a: "ok", b: "ok", stock: -1 });
+        return;
+      }
+      const aWins = Math.random() < 0.5;
+      setRace({ phase: "safe", a: aWins ? "ok" : "no", b: aWins ? "no" : "ok", stock: 0 });
+    }, 1000);
+  };
+
+  const label = (result: Result) => (result === "ok" ? d.confirmed : result === "no" ? d.soldOut : d.wants);
+
+  return (
+    <div className="demo">
+      <div className="mode" role="group" aria-label={d.label}>
+        <button type="button" aria-pressed={!controlled} onClick={() => selectMode(false)}>
+          {d.off}
+        </button>
+        <button type="button" aria-pressed={controlled} onClick={() => selectMode(true)}>
+          {d.on}
+        </button>
+      </div>
+      <div className={race.phase === "sending" ? "race go" : "race"}>
+        <div className="who" data-result={race.a}>
+          <b>{d.orderA}</b>
+          <span>{label(race.a)}</span>
         </div>
-        <div className="pv-body">
-          <div className="pv-api">
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/products
-            </div>
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/inventory/products/{"{id}"}
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/inventory/products/{"{id}"}/receipts
-            </div>
-          </div>
+        <div className="num" data-bad={race.stock < 0}>
+          {d.available}
+          <output>{race.stock}</output>
+        </div>
+        <div className="who" data-result={race.b}>
+          <b>{d.orderB}</b>
+          <span>{label(race.b)}</span>
         </div>
       </div>
-    );
-  }
+      <p className="res" role="status">
+        {d[race.phase]}
+      </p>
+      <button type="button" className="cta" aria-disabled={race.phase === "sending"} onClick={send}>
+        {d.send}
+      </button>
+    </div>
+  );
+}
 
+export default function Preview({ id }: { id: Project["id"] }) {
   if (id === "kmcontrol") {
     return (
       <div className="pv">

@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useLang } from "@/context/lang";
-import { projects, categories, type Project, type CategoryId } from "@/data/content";
+import { featured, projects, categories, type Project, type CategoryId } from "@/data/content";
 import Reveal from "./Reveal";
-import Preview from "./Previews";
+import Preview, { RaceDemo } from "./Previews";
 import { GitHubIcon, ExternalIcon } from "./Icons";
 
 const STEP = 3;
@@ -23,6 +24,41 @@ function Cover({ project }: { project: Project }) {
     );
   }
   return <Preview id={project.id} />;
+}
+
+function Featured() {
+  const { t, lang } = useLang();
+  const c = featured[lang];
+
+  return (
+    <article className="feat">
+      <div className="ftxt">
+        <h3>{c.title}</h3>
+        <p>{c.desc}</p>
+        <p className="facts">
+          {c.facts.map((f) => (
+            <span key={f.value}>
+              <b>{f.value}</b> {f.label}
+            </span>
+          ))}
+        </p>
+        <ul className="ptags">
+          {featured.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <div className="row">
+          <Link className="cta" href={featured.caseStudy}>
+            {t.caseLabel}
+          </Link>
+          <a className="showbtn" href={featured.repo}>
+            {t.repoLabel}
+          </a>
+        </div>
+      </div>
+      <RaceDemo />
+    </article>
+  );
 }
 
 export default function Projects() {
@@ -45,15 +81,10 @@ export default function Projects() {
 
   return (
     <section className="projects" id="projetos">
-      <div className="proj-head">
-        <div className="proj-head-text">
-          <h2 className="sec-title">{t.projectsTitle}</h2>
-          <p className="sec-sub">{t.projectsSub}</p>
-        </div>
-        <a className="cta" href="#contato">
-          {t.contactCta} <span className="arr">↗</span>
-        </a>
-      </div>
+      <h2 className="sec-title">{t.projectsTitle}</h2>
+      <p className="sub">{t.projectsSub}</p>
+
+      <Featured />
 
       <div className="pfilter">
         {categories.map((c) => (

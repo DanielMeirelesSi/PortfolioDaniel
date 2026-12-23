@@ -5,6 +5,23 @@ export interface FocusItem {
   p: string;
 }
 
+export interface RaceDemoStrings {
+  label: string;
+  off: string;
+  on: string;
+  orderA: string;
+  orderB: string;
+  wants: string;
+  available: string;
+  confirmed: string;
+  soldOut: string;
+  send: string;
+  idle: string;
+  sending: string;
+  safe: string;
+  race: string;
+}
+
 export interface UIStrings {
   nav: string[];
   navLabel: string;
@@ -16,7 +33,8 @@ export interface UIStrings {
   heroResume: string;
   projectsTitle: string;
   projectsSub: string;
-  contactCta: string;
+  caseLabel: string;
+  raceDemo: RaceDemoStrings;
   statusDone: string;
   statusDev: string;
   repoLabel: string;
@@ -62,9 +80,24 @@ export const ui: Record<Lang, UIStrings> = {
     heroProjects: "Ver projetos",
     heroResume: "Currículo",
     projectsTitle: "Projetos",
-    projectsSub:
-      "Aqui, você encontra uma seleção de projetos variados que já desenvolvi e venho desenvolvendo atualmente.",
-    contactCta: "Contate-me",
+    projectsSub: "Cada um começa com um problema. Mexa nas demonstrações para ver como a solução se comporta.",
+    caseLabel: "Ler estudo de caso",
+    raceDemo: {
+      label: "Modo da simulação",
+      off: "Sem controle",
+      on: "Com OrderFlow",
+      orderA: "Pedido A",
+      orderB: "Pedido B",
+      wants: "Quer 1",
+      available: "Disponível",
+      confirmed: "Confirmado",
+      soldOut: "Sem saldo",
+      send: "Enviar os dois pedidos",
+      idle: "Simulação no navegador da regra usada no projeto.",
+      sending: "Os dois pedidos chegaram juntos...",
+      safe: "Um confirmado, um avisado na hora. O saldo continua certo.",
+      race: "Os dois foram confirmados, mas só existia um item. Teste com o OrderFlow.",
+    },
     statusDone: "Concluído",
     statusDev: "Em desenvolvimento",
     repoLabel: "Repositório",
@@ -123,10 +156,25 @@ export const ui: Record<Lang, UIStrings> = {
       "I build web applications, APIs and integrations, taking care of what users see and what cannot fail behind it.",
     heroProjects: "View projects",
     heroResume: "Resume",
-    projectsTitle: "Work",
-    projectsSub:
-      "Here, you’ll find a curated selection of projects I’ve developed and continue to improve.",
-    contactCta: "Contact me",
+    projectsTitle: "Projects",
+    projectsSub: "Each one starts with a problem. Try the demos to see how the solution behaves.",
+    caseLabel: "Read case study",
+    raceDemo: {
+      label: "Simulation mode",
+      off: "No control",
+      on: "With OrderFlow",
+      orderA: "Order A",
+      orderB: "Order B",
+      wants: "Wants 1",
+      available: "Available",
+      confirmed: "Confirmed",
+      soldOut: "Out of stock",
+      send: "Send both orders",
+      idle: "Browser simulation of the rule used in the project.",
+      sending: "Both orders arrived together...",
+      safe: "One confirmed, one told right away. The balance stays correct.",
+      race: "Both were confirmed, but there was only one item. Try it with OrderFlow.",
+    },
     statusDone: "Completed",
     statusDev: "In progress",
     repoLabel: "Repository",
@@ -214,7 +262,7 @@ export interface ProjectLocale {
 }
 
 export interface Project {
-  id: "kmcontrol" | "maisgrana" | "cinema" | "atelie" | "internal" | "banqueiro" | "mmoveis" | "emailagent" | "mediadownloader" | "serviceorder" | "estacionamento" | "orderflow";
+  id: "kmcontrol" | "maisgrana" | "cinema" | "atelie" | "internal" | "banqueiro" | "mmoveis" | "emailagent" | "mediadownloader" | "serviceorder" | "estacionamento";
   title: string;
   tags: string[];
   categories: Exclude<CategoryId, "all">[];
@@ -227,18 +275,45 @@ export interface Project {
   en: ProjectLocale;
 }
 
-export const projects: Project[] = [
-  {
-    id: "orderflow",
-    title: "OrderFlow",
-    tags: ["ASP.NET Core", "React", "TypeScript", "PostgreSQL", "Docker"],
-    categories: ["web", "backend"],
-    repo: "https://github.com/DanielMeirelesSi/orderflow",
-    ci: "https://github.com/DanielMeirelesSi/orderflow/actions/workflows/ci.yml",
-    status: "dev",
-    pt: { desc: "Sistema de catálogo e reservas de estoque com controle transacional de saldos. A CI no GitHub Actions roda testes unitários, de interface e de integração com PostgreSQL, e exige que backend e frontend passem na verificação." },
-    en: { desc: "Product catalog and stock reservation app with transactional inventory updates. GitHub Actions CI runs unit, UI, and PostgreSQL integration tests and requires both backend and frontend checks to pass." },
+export interface FeaturedLocale {
+  title: string;
+  desc: string;
+  facts: { value: string; label: string }[];
+}
+
+export interface FeaturedProject {
+  tags: string[];
+  repo: string;
+  caseStudy: string;
+  pt: FeaturedLocale;
+  en: FeaturedLocale;
+}
+
+export const featured: FeaturedProject = {
+  tags: ["ASP.NET Core", "React", "TypeScript", "PostgreSQL", "Docker"],
+  repo: "https://github.com/DanielMeirelesSi/orderflow",
+  caseStudy: "/projetos/orderflow",
+  pt: {
+    title: "OrderFlow: dois pedidos, um único item",
+    desc: "Quando duas pessoas pedem a última unidade no mesmo instante, só uma pode conseguir. O OrderFlow resolve a disputa no banco e trata repetições sem duplicar a operação.",
+    facts: [
+      { value: "149", label: "testes" },
+      { value: "71", label: "com PostgreSQL real" },
+      { value: "CI", label: "obrigatória" },
+    ],
   },
+  en: {
+    title: "OrderFlow: two orders, one item left",
+    desc: "When two people request the last unit at the same moment, only one can get it. OrderFlow settles the race in the database and handles retries without repeating the operation.",
+    facts: [
+      { value: "149", label: "tests" },
+      { value: "71", label: "on real PostgreSQL" },
+      { value: "CI", label: "required" },
+    ],
+  },
+};
+
+export const projects: Project[] = [
     {
     id: "mediadownloader",
     title: "Media Downloader",
