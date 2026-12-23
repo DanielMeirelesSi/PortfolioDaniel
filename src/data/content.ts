@@ -760,9 +760,7 @@ export const timeline: TimelineItem[] = [
 export const socials = {
   email: "daniel.meireles.pro@gmail.com",
   github: "https://github.com/DanielMeirelesSi",
-  githubLabel: "github.com/DanielMeirelesSi",
   linkedin: "https://www.linkedin.com/in/daniel-meireles-343821354",
-  linkedinLabel: "linkedin.com/in/daniel-meireles",
   whatsapp: "5531997111572",
   cv: {
     pt: "/DanielMeireles-cv.pdf",
