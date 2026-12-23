@@ -22,6 +22,24 @@ export interface RaceDemoStrings {
   race: string;
 }
 
+export interface OrderDemoStrings {
+  label: string;
+  steps: string[];
+  hint: string;
+  opened: string;
+  same: string;
+  accepted: string;
+  restart: string;
+  rejected: string;
+  closed: string;
+}
+
+export interface EmailDemoStrings {
+  label: string;
+  steps: string[];
+  replies: { command: string; answer: string }[];
+}
+
 export interface UIStrings {
   nav: string[];
   navLabel: string;
@@ -34,13 +52,11 @@ export interface UIStrings {
   projectsTitle: string;
   projectsSub: string;
   caseLabel: string;
-  raceDemo: RaceDemoStrings;
-  statusDone: string;
-  statusDev: string;
   repoLabel: string;
-  siteLabel: string;
-  showMore: string;
-  showLess: string;
+  allProjects: string;
+  raceDemo: RaceDemoStrings;
+  orderDemo: OrderDemoStrings;
+  emailDemo: EmailDemoStrings;
   aboutTitle: string;
   aboutLead: string;
   aboutParas: string[];
@@ -82,6 +98,8 @@ export const ui: Record<Lang, UIStrings> = {
     projectsTitle: "Projetos",
     projectsSub: "Cada um começa com um problema. Mexa nas demonstrações para ver como a solução se comporta.",
     caseLabel: "Ler estudo de caso",
+    repoLabel: "Repositório",
+    allProjects: "Ver todos no GitHub",
     raceDemo: {
       label: "Modo da simulação",
       off: "Sem controle",
@@ -98,12 +116,26 @@ export const ui: Record<Lang, UIStrings> = {
       safe: "Um confirmado, um avisado na hora. O saldo continua certo.",
       race: "Os dois foram confirmados, mas só existia um item. Teste com o OrderFlow.",
     },
-    statusDone: "Concluído",
-    statusDev: "Em desenvolvimento",
-    repoLabel: "Repositório",
-    siteLabel: "Acessar site",
-    showMore: "Mostrar mais",
-    showLess: "Mostrar menos",
+    orderDemo: {
+      label: "Etapas da ordem de serviço",
+      steps: ["Recebida", "Em análise", "Aguardando aprovação", "Em reparo", "Concluída", "Cancelada"],
+      hint: "Clique em uma etapa. A API só aceita os caminhos válidos.",
+      opened: "Nova ordem recebida.",
+      same: "A ordem já está nesta etapa.",
+      accepted: "Aceito: {a} para {b}. Histórico registrado.",
+      restart: "Clique em Recebida para recomeçar.",
+      rejected: "Recusado: de {a} não é possível ir para {b}.",
+      closed: "Recusado: ordem encerrada. Clique em Recebida para abrir outra.",
+    },
+    emailDemo: {
+      label: "Comandos de exemplo",
+      steps: ["WhatsApp", "Comando", "Gmail", "IA", "Resposta"],
+      replies: [
+        { command: "tem algo importante?", answer: "1 email pede ação: confirmar a reunião das 15h." },
+        { command: "ver vagas", answer: "2 emails sobre vagas, um deles com convite para entrevista." },
+        { command: "novos e-mails", answer: "Nada novo desde a última conferência." },
+      ],
+    },
     aboutTitle: "Sobre mim",
     aboutLead: "Desenvolvedor Full Stack",
     aboutParas: [
@@ -159,6 +191,8 @@ export const ui: Record<Lang, UIStrings> = {
     projectsTitle: "Projects",
     projectsSub: "Each one starts with a problem. Try the demos to see how the solution behaves.",
     caseLabel: "Read case study",
+    repoLabel: "Repository",
+    allProjects: "See all on GitHub",
     raceDemo: {
       label: "Simulation mode",
       off: "No control",
@@ -175,12 +209,26 @@ export const ui: Record<Lang, UIStrings> = {
       safe: "One confirmed, one told right away. The balance stays correct.",
       race: "Both were confirmed, but there was only one item. Try it with OrderFlow.",
     },
-    statusDone: "Completed",
-    statusDev: "In progress",
-    repoLabel: "Repository",
-    siteLabel: "Visit site",
-    showMore: "Show more",
-    showLess: "Show less",
+    orderDemo: {
+      label: "Service order steps",
+      steps: ["Received", "In analysis", "Awaiting approval", "In repair", "Completed", "Cancelled"],
+      hint: "Click a step. The API only accepts valid paths.",
+      opened: "New order received.",
+      same: "The order is already at this step.",
+      accepted: "Accepted: {a} to {b}. History recorded.",
+      restart: "Click Received to start over.",
+      rejected: "Rejected: {a} cannot move to {b}.",
+      closed: "Rejected: this order is closed. Click Received to open another.",
+    },
+    emailDemo: {
+      label: "Sample commands",
+      steps: ["WhatsApp", "Command", "Gmail", "AI", "Reply"],
+      replies: [
+        { command: "anything important?", answer: "1 email needs action: confirm the 3 pm meeting." },
+        { command: "show job emails", answer: "2 job emails, one with an interview invitation." },
+        { command: "new emails", answer: "Nothing new since your last check." },
+      ],
+    },
     aboutTitle: "About me",
     aboutLead: "Full Stack Developer",
     aboutParas: [
@@ -241,36 +289,18 @@ export const ticker = [
   "GitHub Actions",
 ];
 
-export type CategoryId = "all" | "web" | "backend" | "client" | "ai";
-
-export interface Category {
-  id: CategoryId;
-  pt: string;
-  en: string;
-}
-
-export const categories: Category[] = [
-  { id: "all", pt: "Todos", en: "All" },
-  { id: "web", pt: "Sistemas web", en: "Web systems" },
-  { id: "backend", pt: "APIs e backend", en: "APIs & backend" },
-  { id: "client", pt: "Trabalhos para clientes", en: "Client work" },
-  { id: "ai", pt: "Agentes de IA", en: "AI agents" },
-];
-
 export interface ProjectLocale {
+  title: string;
   desc: string;
+  award?: string;
+  imageAlt?: string;
 }
 
 export interface Project {
-  id: "kmcontrol" | "maisgrana" | "cinema" | "atelie" | "internal" | "banqueiro" | "mmoveis" | "emailagent" | "mediadownloader" | "serviceorder" | "estacionamento";
-  title: string;
+  id: "serviceorder" | "emailagent" | "maisgrana" | "mediadownloader";
   tags: string[];
-  categories: Exclude<CategoryId, "all">[];
   repo: string;
-  site?: string;
-  ci?: string;
-  status: "dev" | "done";
-  image?: string;
+  image?: { src: string; width: number; height: number };
   pt: ProjectLocale;
   en: ProjectLocale;
 }
@@ -314,127 +344,65 @@ export const featured: FeaturedProject = {
 };
 
 export const projects: Project[] = [
-    {
-    id: "mediadownloader",
-    title: "Media Downloader",
-    tags: ["React", "TypeScript", "Python", "FastAPI", "Docker"],
-    categories: ["web"],
-    repo: "https://github.com/DanielMeirelesSi/Media-downloader",
-    status: "done",
-    image: "/media-downloader.png",
-    pt: { desc: "Aplicação full-stack para análise e download de mídias públicas, com escolha de qualidade e extração de áudio em MP3. Front em React e TypeScript, API em FastAPI com yt-dlp e FFmpeg, tudo em Docker." },
-    en: { desc: "Full-stack app to analyze and download public media, with quality selection and MP3 audio extraction. React and TypeScript front-end, FastAPI backend with yt-dlp and FFmpeg, all in Docker." },
+  {
+    id: "serviceorder",
+    tags: ["Java", "Spring Boot", "PostgreSQL", "Flyway", "JUnit"],
+    repo: "https://github.com/DanielMeirelesSi/ServiceOrder",
+    pt: {
+      title: "ServiceOrder API",
+      desc: "Uma ordem de serviço não pode pular etapas nem voltar depois de encerrada. A API valida cada mudança e registra o histórico.",
+    },
+    en: {
+      title: "ServiceOrder API",
+      desc: "A service order cannot skip steps or reopen once closed. The API validates each change and records the history.",
+    },
   },
   {
     id: "emailagent",
-    title: "Assistente de Email no WhatsApp",
-    tags: ["Node.js", "OpenAI", "Gmail API", "WhatsApp API"],
-    categories: ["ai"],
+    tags: ["Node.js", "OAuth 2.0", "OpenAI", "Webhooks"],
     repo: "https://github.com/DanielMeirelesSi/Gmail_Agent_WhatsApp",
-    status: "done",
-    /*image: "/email-agent.png",*/
-    pt: { desc: "Agente pessoal que lê e resume meus emails do Gmail e me avisa por comandos no WhatsApp, integrando a API do Gmail com OAuth2, a OpenAI e a WhatsApp Cloud API." },
-    en: { desc: "Personal agent that reads and summarizes my Gmail emails and notifies me through WhatsApp commands, integrating the Gmail API with OAuth2, OpenAI and the WhatsApp Cloud API." },
-  },
-    {
-    id: "serviceorder",
-    title: "ServiceOrder API",
-    tags: ["Java", "Spring Boot", "JPA", "PostgreSQL", "Flyway"],
-    categories: ["backend"],
-    repo: "https://github.com/DanielMeirelesSi/ServiceOrder",
-    status: "dev",
-    pt: { desc: "API de ordens de serviço em Java com Spring Boot, usando Spring Data JPA, PostgreSQL, migrações com Flyway e validação de dados." },
-    en: { desc: "Service order API in Java with Spring Boot, using Spring Data JPA, PostgreSQL, Flyway migrations and data validation." },
+    pt: {
+      title: "Assistente de Email no WhatsApp",
+      desc: "Abrir a caixa de entrada toda hora custa atenção. O assistente entende o pedido, busca no Gmail, mascara endereços e devolve só o resumo. As respostas acima são exemplos.",
+    },
+    en: {
+      title: "Email Assistant on WhatsApp",
+      desc: "Checking the inbox all day costs attention. The assistant understands the request, searches Gmail, masks addresses and returns only the summary. The replies above are examples.",
+    },
   },
   {
     id: "maisgrana",
-    title: "+Grana",
     tags: ["NestJS", "React", "MongoDB", "JWT", "Docker"],
-    categories: ["web"],
     repo: "https://github.com/DanielMeirelesSi/MaisGrana",
-    status: "dev",
-    image: "/mais-grana.png",
-    pt: { desc: "Sistema de gestão financeira com dashboard, metas e controle de gastos. Backend em NestJS com autenticação JWT, isolamento de dados por usuário, MongoDB e execução em Docker Compose." },
-    en: { desc: "Financial management system with dashboard, goals and expense tracking. NestJS backend with JWT auth, per-user data isolation, MongoDB and Docker Compose." },
-  },
-    {
-    id: "estacionamento",
-    title: "Estacionamento Java",
-    tags: ["Java", "OpenJDK", "POO"],
-    categories: ["backend"],
-    repo: "https://github.com/DanielMeirelesSi/Estacionamento-Test",
-    status: "done",
-    pt: { desc: "Aplicação de terminal em Java para controle de estacionamento, com registro de entradas e saídas, cálculo de permanência e controle de faturamento." },
-    en: { desc: "Java terminal application for parking control, with vehicle check-in and check-out, stay-time pricing and revenue tracking." },
-  },
-  {
-    id: "kmcontrol",
-    title: "KM-Control",
-    tags: ["C#", "ASP.NET Core", "EF Core", "MySQL"],
-    categories: ["web"],
-    repo: "https://github.com/DanielMeirelesSi/KM_Control",
-    site: "https://km-control-pi.vercel.app/",
-    status: "dev",
-    image: "/km-control.png",
-    pt: { desc: "Sistema web para controle de veículos e abastecimentos, com dashboard de consumo, custo por km e histórico. Nasceu de uma necessidade real e já tem versão demo publicada." },
-    en: { desc: "Web system for vehicle and fuel tracking, with a dashboard for consumption, cost per km and history. Born from a real need, with a published demo version." },
+    image: { src: "/mais-grana.jpg", width: 1100, height: 688 },
+    pt: {
+      title: "+Grana",
+      desc: "Dados financeiros precisam ser claros para o dono e invisíveis para os outros. O servidor define de quem é cada registro pelo token, nunca pelo que a tela envia.",
+      award: "2º lugar no Trabalho Interdisciplinar da PUC Minas, em equipe.",
+      imageAlt: "Painel do +Grana com salário, gastos, saldo e gráficos",
+    },
+    en: {
+      title: "+Grana",
+      desc: "Financial data must be clear to its owner and invisible to everyone else. The server assigns each record from the token, never from what the screen sends.",
+      award: "2nd place in the PUC Minas Interdisciplinary Project, as a team.",
+      imageAlt: "+Grana dashboard with salary, expenses, balance and charts",
+    },
   },
   {
-    id: "atelie",
-    title: "Ateliê Biblioteca Aromática",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    categories: ["client"],
-    repo: "https://github.com/DanielMeirelesSi/atelie-biblioteca-aromatica",
-    site: "https://www.ateliebibliotecaaromatica.com.br",
-    status: "done",
-    image: "/atelie.png",
-    pt: { desc: "Site institucional e catálogo virtual para uma marca artesanal, com layout mobile-first e pedidos encaminhados direto para o WhatsApp da loja." },
-    en: { desc: "Marketing site and online catalog for an artisanal brand, with a mobile-first layout and orders routed straight to the shop's WhatsApp." },
-  },
-  {
-    id: "mmoveis",
-    title: "M Móveis Rústicos",
-    tags: ["Nuvemshop", "E-commerce", "Design", "Configuração de Domínio"],
-    categories: ["client"],
-    repo: "",
-    site: "https://www.mmoveisrusticos.com.br",
-    status: "done",
-    image: "/mmoveis.png",
-    pt: { desc: "Criação e personalização completa de loja virtual para uma marca de móveis rústicos, incluindo design, layout, catálogo de produtos e configuração de domínio." },
-    en: { desc: "Full setup and customization of an online store for a rustic furniture brand, including design, layout, product catalog and domain configuration." },
-  },
-  {
-    id: "cinema",
-    title: "CinemaTicketsAPI",
-    tags: ["C#", "ASP.NET Core", "REST", "Swagger"],
-    categories: ["backend"],
-    repo: "https://github.com/DanielMeirelesSi/CinemaTicketsAPI",
-    status: "done",
-    image: "/cinema-tickets.png",
-    pt: { desc: "API REST em C# para venda de ingressos de cinema, com controle de sessões e assentos, prevenção de venda duplicada e controle de concorrência com lock." },
-    en: { desc: "REST API in C# for cinema ticket sales, with session and seat control, duplicate-sale prevention and lock-based concurrency control." },
-  },
-  {
-    id: "internal",
-    title: "InternalTicketsAPI",
-    tags: ["Node.js", "Express", "REST"],
-    categories: ["backend"],
-    repo: "https://github.com/DanielMeirelesSi/InternalTicketsAPI",
-    status: "done",
-    image: "/tickets.png",
-    pt: { desc: "API para controle de chamados internos entre setores, desenvolvida com Node.js e Express, com rotas para abertura, acompanhamento e resolução de chamados." },
-    en: { desc: "API for managing internal support tickets between departments, built with Node.js and Express, with routes to open, track and resolve tickets." },
-  },
-  {
-    id: "banqueiro",
-    title: "Algoritmo do Banqueiro",
-    tags: ["C#", "Sistemas Operacionais", "Algoritmos"],
-    categories: ["backend"],
-    repo: "https://github.com/DanielMeirelesSi/SO-T1-Algoritmo-do-Banqueiro",
-    status: "done",
-    image: "/banqueiro.png",
-    pt: { desc: "Implementação em C# do Algoritmo do Banqueiro, de Sistemas Operacionais, para alocação segura de recursos e prevenção de deadlocks." },
-    en: { desc: "C# implementation of the Banker's Algorithm from Operating Systems, for safe resource allocation and deadlock prevention." },
+    id: "mediadownloader",
+    tags: ["FastAPI", "React", "FFmpeg", "pytest", "Docker"],
+    repo: "https://github.com/DanielMeirelesSi/Media-downloader",
+    image: { src: "/media-downloader.jpg", width: 953, height: 517 },
+    pt: {
+      title: "Media Downloader",
+      desc: "Uma mídia pode ter dezenas de formatos técnicos quase iguais. A API agrupa os equivalentes, mostra só opções úteis e confere a escolha antes de baixar.",
+      imageAlt: "Tela inicial do Media Downloader com campo para colar o link",
+    },
+    en: {
+      title: "Media Downloader",
+      desc: "One media file can have dozens of nearly identical formats. The API groups equivalents, shows only useful options and checks the choice before downloading.",
+      imageAlt: "Media Downloader home screen with a field to paste the link",
+    },
   },
 ];
 
