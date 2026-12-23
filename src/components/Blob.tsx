@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+const PULL_RADIUS = 300;
+
 export default function Blob() {
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -9,17 +11,55 @@ export default function Blob() {
     const blob = wrapRef.current;
     const area = blob?.parentElement;
     if (!blob || !area) return;
-    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const position = { x: 0, y: 0 };
+    let pointer: { x: number; y: number } | null = null;
+    let time = 0;
+    let frame = 0;
+
+    const move = () => {
+      const { clientWidth: w, clientHeight: h } = area;
+      time += 0.016;
+      let x = Math.sin(time * 0.24) * w * 0.26 + Math.sin(time * 0.13) * w * 0.09;
+      let y = Math.cos(time * 0.19) * h * 0.22 + Math.cos(time * 0.11) * h * 0.08;
+
+      if (pointer) {
+        const dx = pointer.x - position.x;
+        const dy = pointer.y - position.y;
+        const pull = Math.max(0, 1 - Math.hypot(dx, dy) / PULL_RADIUS) * 0.75;
+        x += dx * pull;
+        y += dy * pull;
+      }
+
+      position.x += (x - position.x) * 0.05;
+      position.y += (y - position.y) * 0.05;
+      blob.style.transform = `translate(-50%, -50%) translate(${position.x.toFixed(1)}px, ${position.y.toFixed(1)}px)`;
+      frame = requestAnimationFrame(move);
+    };
 
     const onMove = (e: PointerEvent) => {
       const r = area.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.8;
-      const y = (e.clientY - r.top - r.height / 2) * 0.7;
-      blob.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+      pointer = { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+    };
+    const onLeave = () => {
+      pointer = null;
     };
 
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(move);
+    });
+
+    visibility.observe(area);
     area.addEventListener("pointermove", onMove);
-    return () => area.removeEventListener("pointermove", onMove);
+    area.addEventListener("pointerleave", onLeave);
+    return () => {
+      visibility.disconnect();
+      cancelAnimationFrame(frame);
+      area.removeEventListener("pointermove", onMove);
+      area.removeEventListener("pointerleave", onLeave);
+    };
   }, []);
 
   return (

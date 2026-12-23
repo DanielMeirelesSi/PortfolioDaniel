@@ -38,12 +38,12 @@ export interface EmailDemoStrings {
 export interface UIStrings {
   nav: string[];
   navLabel: string;
-  themeLabel: string;
+  menuLabel: string;
+  toLight: string;
+  toDark: string;
   langLabel: string;
-  heroRole: string;
-  heroIntro: string;
-  heroProjects: string;
-  heroResume: string;
+  rolePrefix: string;
+  roleWords: string[];
   projectsTitle: string;
   projectsSub: string;
   caseLabel: string;
@@ -77,15 +77,14 @@ export interface UIStrings {
 
 export const ui: Record<Lang, UIStrings> = {
   pt: {
-    nav: ["Projetos", "Sobre", "Competências", "Contato"],
+    nav: ["Projetos", "Sobre", "Competências", "Contato", "CV"],
     navLabel: "Principal",
-    themeLabel: "Mudar tema",
+    menuLabel: "Menu",
+    toLight: "Mudar para modo claro",
+    toDark: "Mudar para modo escuro",
     langLabel: "Mudar idioma",
-    heroRole: "Desenvolvedor Full Stack com foco em qualidade de software",
-    heroIntro:
-      "Desenvolvo aplicações web, APIs e integrações, cuidando do que o usuário vê e do que não pode falhar por trás.",
-    heroProjects: "Ver projetos",
-    heroResume: "Currículo",
+    rolePrefix: "Desenvolvedor de",
+    roleWords: ["Sistemas", "APIs", "Automações", "Soluções"],
     projectsTitle: "Projetos",
     projectsSub: "Cada um começa com um problema. Mexa nas demonstrações para ver como a solução se comporta.",
     caseLabel: "Ler estudo de caso",
@@ -156,15 +155,14 @@ export const ui: Record<Lang, UIStrings> = {
     contactWhatsappBtn: "Chamar no WhatsApp",
   },
   en: {
-    nav: ["Projects", "About", "Skills", "Contact"],
+    nav: ["Projects", "About", "Skills", "Contact", "CV"],
     navLabel: "Main",
-    themeLabel: "Change theme",
+    menuLabel: "Menu",
+    toLight: "Switch to light mode",
+    toDark: "Switch to dark mode",
     langLabel: "Change language",
-    heroRole: "Full Stack Developer focused on software quality",
-    heroIntro:
-      "I build web applications, APIs and integrations, taking care of what users see and what cannot fail behind it.",
-    heroProjects: "View projects",
-    heroResume: "Resume",
+    rolePrefix: "Developer of",
+    roleWords: ["Systems", "APIs", "Automation", "Solutions"],
     projectsTitle: "Projects",
     projectsSub: "Each one starts with a problem. Try the demos to see how the solution behaves.",
     caseLabel: "Read case study",

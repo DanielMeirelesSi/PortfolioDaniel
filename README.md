@@ -56,7 +56,7 @@ The homepage is composed in `src/app/page.tsx`. The header, footer and global pr
 
 | Component | Purpose |
 | --- | --- |
-| `Hero`, `Blob`, `Reveal` | Opening section, glass shape that follows the pointer and entrance animation. |
+| `Hero`, `Blob`, `Reveal` | Opening section, glass shape that drifts and reacts to the pointer, and entrance animation. |
 | `Projects`, `Previews` | Featured project, project cards and the three interactive demos. |
 | `About`, `Timeline` | Introduction, timeline with an arrow that follows the scroll, and languages. |
 | `Skills` | Technical skills with highlight by project. |
