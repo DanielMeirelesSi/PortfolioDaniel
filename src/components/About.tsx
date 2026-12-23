@@ -1,99 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useLang } from "@/context/lang";
-import { certification, stack } from "@/data/content";
-import Reveal from "./Reveal";
-import { GradIcon } from "./Icons";
+import { stack } from "@/data/content";
+import Timeline from "./Timeline";
+
+const LEVELS = [1, 2, 3];
 
 export default function About() {
   const { t, lang } = useLang();
-  const [si, setSi] = useState(0);
-  const [out, setOut] = useState(false);
-
-  useEffect(() => {
-    setSi(0);
-  }, [t]);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const id = setInterval(() => {
-      setOut(true);
-      setTimeout(() => {
-        setSi((s) => (s + 1) % t.skills.length);
-        setOut(false);
-      }, 350);
-    }, 2200);
-    return () => clearInterval(id);
-  }, [t.skills.length]);
 
   return (
-    <section className="about" id="sobre">
-      <div className="sec-head">
-        <h2 className="sec-title">{t.aboutTitle}</h2>
-      </div>
-
+    <section className="in" id="sobre">
       <div className="about-grid">
-        <div className="about-main">
-          <Reveal as="p" className="about-lead">
-            {t.aboutLead}
-          </Reveal>
-          <Reveal className="about-text">
-            {t.aboutParas.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </Reveal>
+        <div className="about-text">
+          <h2 className="sec-title">{t.aboutTitle}</h2>
+          <p className="about-lead">{t.aboutLead}</p>
+          {t.aboutParas.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
-
-        <Reveal className="about-media">
-          <div className="about-photo">
-            <img src="/new-profile-photo2.jpeg" alt="Daniel Meireles" />
-          </div>
-          <div className="skills-rot">
-            <span className="skills-cap">{t.skillsCap}</span>
-            <span className={`skills-word ${out ? "out" : ""}`}>{t.skills[si]}</span>
-          </div>
-        </Reveal>
+        <div className="photo">
+          <Image src="/new-profile-photo2.jpeg" alt="Daniel Meireles" width={960} height={1280} sizes="250px" quality={90} />
+        </div>
       </div>
 
-      <Reveal className="edu edu-featured">
-        <h3 className="edu-title">{t.eduTitle}</h3>
-        <div className="edu-card">
-          <span className="edu-icon">{GradIcon}</span>
-          <div className="edu-info">
-            <p className="edu-degree">{t.eduDegree}</p>
-            <p className="edu-inst">{t.eduInst}</p>
-            <p className="edu-inst">{t.eduExpected}</p>
-          </div>
-          <span className="edu-status">{t.eduStatus}</span>
-        </div>
-      </Reveal>
+      <h3 className="h3">{t.timelineTitle}</h3>
+      <Timeline />
 
-      <Reveal className="edu edu-featured">
-        <h3 className="edu-title">{t.certTitle}</h3>
-        <div className="edu-card edu-cert">
-          <div className="edu-info">
-            <p className="edu-degree">{certification.title}</p>
-            <p className="edu-inst">{t.certDetails}</p>
+      <h3 className="h3">{t.langTitle}</h3>
+      <div className="lang">
+        <h4>{t.langName}</h4>
+        {t.langSkills.map((skill) => (
+          <div key={skill.label}>
+            <p>
+              <span>{skill.label}</span>
+              <b>{skill.level}</b>
+            </p>
+            <div className="lv" aria-hidden="true">
+              {LEVELS.map((n) => (
+                <i key={n} className={n <= skill.score ? "f" : undefined} />
+              ))}
+            </div>
           </div>
-          <a className="edu-download" href={certification.file} download>
-            {t.certDownload}
-          </a>
-        </div>
-      </Reveal>
+        ))}
+      </div>
 
-      <Reveal className="edu">
-        <h3 className="edu-title">{t.langTitle}</h3>
-        <div className="edu-card">
-          <div className="edu-info">
-            <p className="edu-degree">{t.langName}</p>
-            <p className="edu-inst">{t.langLevel}</p>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal className="stack">
+      <div className="stack">
         {t.aboutCats.map((cat, ci) => (
           <div className="stack-cat" key={cat}>
             <h4>{cat}</h4>
@@ -111,15 +64,6 @@ export default function About() {
               })}
             </div>
           </div>
-        ))}
-      </Reveal>
-
-      <div className="focus">
-        {t.focus.map((f, i) => (
-          <Reveal key={i} className="focus-item" delay={i * 0.05}>
-            <h5>{f.h}</h5>
-            <p>{f.p}</p>
-          </Reveal>
         ))}
       </div>
     </section>

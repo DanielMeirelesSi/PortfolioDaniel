@@ -1,10 +1,5 @@
 export type Lang = "pt" | "en";
 
-export interface FocusItem {
-  h: string;
-  p: string;
-}
-
 export interface RaceDemoStrings {
   label: string;
   off: string;
@@ -61,20 +56,11 @@ export interface UIStrings {
   aboutLead: string;
   aboutParas: string[];
   aboutCats: string[];
-  focus: FocusItem[];
-  skillsCap: string;
-  skills: string[];
-  eduTitle: string;
-  eduDegree: string;
-  eduInst: string;
-  eduStatus: string;
-  eduExpected: string;
-  certTitle: string;
-  certDetails: string;
-  certDownload: string;
+  timelineTitle: string;
+  certLabel: string;
   langTitle: string;
   langName: string;
-  langLevel: string;
+  langSkills: { label: string; level: string; score: number }[];
   contactTitle: string;
   contactLead: string;
   contactEmailBtn: string;
@@ -137,39 +123,20 @@ export const ui: Record<Lang, UIStrings> = {
       ],
     },
     aboutTitle: "Sobre mim",
-    aboutLead: "Desenvolvedor Full Stack",
+    aboutLead: "Gosto de entender o problema antes de escolher a solução",
     aboutParas: [
-      "Meu diferencial vem de unir desenvolvimento com vivência prática em operação de negócio. Antes de programar, passei anos lidando diretamente com atendimento, estoque, controle financeiro, vendas e suporte técnico. Essa experiência me ensinou a olhar para um problema além da tela: entender o fluxo, identificar gargalos, reduzir erros e pensar em soluções que realmente funcionem no dia a dia.",
-      "Hoje analiso e desenvolvo soluções com essa mesma visão. Antes de sair codando, busco entender o contexto, quem vai usar, quais processos precisam ser melhorados e como o sistema pode ser simples de manter, evoluir e gerar valor de verdade. Aplico testes automatizados, integração contínua e práticas de segurança em projetos web e APIs.",
+      "Trabalho com interface, API, banco de dados e entrega. Antes de dar uma funcionalidade por pronta, penso em como ela pode falhar: duas requisições ao mesmo tempo, uma resposta repetida, um dado que não deveria aparecer.",
+      "Também conheço o outro lado da tela. Já lidei com atendimento, controle financeiro e suporte técnico, e isso me ajuda a construir pensando em quem vai usar e em quem vai manter.",
     ],
-    aboutCats: ["Backend", "Frontend", "Dados & Infra", "Ferramentas", "APIs e segurança", "Qualidade de software"],
-    focus: [
-      { h: "Sistemas & APIs", p: "Estruturação de sistemas, regras de negócio e integrações pensadas para funcionar bem hoje e continuar evoluindo depois." },
-      { h: "Automação", p: "Desenvolvimento de soluções que conectam ferramentas, reduzem trabalho manual e tornam a operação mais ágil." },
-      { h: "Processos em software", p: "Leitura do fluxo real do negócio para transformar problemas operacionais em soluções simples, úteis e bem organizadas." },
-    ],
-    skillsCap: "Pontos fortes",
-    skills: [
-      "Comprometimento",
-      "Organização",
-      "Aprendizado contínuo",
-      "Foco em resultado",
-      "Resolução de problemas",
-      "Proatividade",
-      "Trabalho em equipe",
-      "Comunicação",
-    ],
-    eduTitle: "Formação",
-    eduDegree: "Bacharelado em Sistemas de Informação",
-    eduInst: "PUC Minas · Betim, MG",
-    eduStatus: "Cursando",
-    eduExpected: "Conclusão prevista em dezembro de 2028",
-    certTitle: "Certificação",
-    certDetails: "BSTQB · Dezembro de 2026",
-    certDownload: "Baixar certificado (PDF)",
+    timelineTitle: "Experiência e formação",
+    certLabel: "Ver certificado",
     langTitle: "Idiomas",
     langName: "Inglês",
-    langLevel: "Leitura e escrita técnicas avançadas, conversação intermediária",
+    langSkills: [
+      { label: "Leitura e escrita técnicas", level: "Avançado", score: 3 },
+      { label: "Conversação", level: "Intermediário", score: 2 },
+    ],
+    aboutCats: ["Backend", "Frontend", "Dados & Infra", "Ferramentas", "APIs e segurança", "Qualidade de software"],
     contactTitle: "Contato",
     contactLead: "Vamos conversar? Me mande um email ou me chame no LinkedIn para nos falarmos melhor.",
     contactEmailBtn: "Enviar um email",
@@ -230,39 +197,20 @@ export const ui: Record<Lang, UIStrings> = {
       ],
     },
     aboutTitle: "About me",
-    aboutLead: "Full Stack Developer",
+    aboutLead: "I like to understand the problem before choosing the solution",
     aboutParas: [
-      "What sets me apart is combining development with hands-on experience running a business operation. Before coding, I spent years dealing directly with customer service, inventory, finances, sales and technical support. That experience taught me to look at a problem beyond the screen: understanding the flow, spotting bottlenecks, reducing errors and thinking of solutions that actually work day to day.",
-      "Today I analyze and build solutions with that same mindset. Before jumping into code, I work to understand the context, who will use it, which processes need improving and how the system can be simple to maintain, evolve and deliver real value. I apply automated testing, continuous integration, and security practices to web projects and APIs.",
+      "I work across interface, API, database and delivery. Before calling a feature done, I think about how it can fail: two requests at once, a repeated response, data that should not be visible.",
+      "I also know the other side of the screen. I have handled customer service, financial control and technical support, which helps me build with both users and maintainers in mind.",
     ],
-    aboutCats: ["Backend", "Frontend", "Data & Infra", "Tools", "APIs & Security", "Software Quality"],
-    focus: [
-      { h: "Systems & APIs", p: "Structuring systems, business rules and integrations designed to work well today and keep evolving later." },
-      { h: "Automation", p: "Building solutions that connect tools, cut manual work and make the operation more agile." },
-      { h: "Software processes", p: "Reading the real business flow to turn operational problems into simple, useful and well-organized solutions." },
-    ],
-    skillsCap: "Strengths",
-    skills: [
-      "Commitment",
-      "Organization",
-      "Continuous learning",
-      "Result-oriented",
-      "Problem solving",
-      "Proactivity",
-      "Teamwork",
-      "Communication",
-    ],
-    eduTitle: "Education",
-    eduDegree: "Bachelor’s in Information Systems",
-    eduInst: "PUC Minas · Betim, BR",
-    eduStatus: "In progress",
-    eduExpected: "Expected graduation in December 2028",
-    certTitle: "Certification",
-    certDetails: "BSTQB · December 2026",
-    certDownload: "Download certificate (PDF)",
+    timelineTitle: "Experience and education",
+    certLabel: "View certificate",
     langTitle: "Languages",
     langName: "English",
-    langLevel: "Advanced technical reading and writing, intermediate conversation",
+    langSkills: [
+      { label: "Technical reading and writing", level: "Advanced", score: 3 },
+      { label: "Conversation", level: "Intermediate", score: 2 },
+    ],
+    aboutCats: ["Backend", "Frontend", "Data & Infra", "Tools", "APIs & Security", "Software Quality"],
     contactTitle: "Contact",
     contactLead: "Let's talk? Send me an email or reach out on LinkedIn and we can chat.",
     contactEmailBtn: "Send an email",
@@ -473,10 +421,87 @@ export const stack: Tech[][] = [
   ],
 ];
 
-export const certification = {
-  title: "ISTQB Certified Tester Foundation Level (CTFL) 4.0",
-  file: "/Certified_Tester_Foundation.pdf",
-};
+export interface TimelineLocale {
+  title: string;
+  desc: string;
+  note?: string;
+  tag?: string;
+}
+
+export interface TimelineItem {
+  id: string;
+  when: string;
+  highlight?: boolean;
+  file?: string;
+  pt: TimelineLocale;
+  en: TimelineLocale;
+}
+
+export const timeline: TimelineItem[] = [
+  {
+    id: "megapoint",
+    when: "2020",
+    pt: {
+      title: "Mega Point Cell",
+      desc: "Operação, atendimento, controle financeiro e suporte técnico.",
+      note: "até hoje",
+      tag: "Experiência",
+    },
+    en: {
+      title: "Mega Point Cell",
+      desc: "Operations, customer service, financial control and technical support.",
+      note: "to present",
+      tag: "Experience",
+    },
+  },
+  {
+    id: "degree",
+    when: "2025",
+    highlight: true,
+    pt: {
+      title: "Bacharelado em Sistemas de Informação",
+      desc: "PUC Minas, Betim, MG",
+      note: "até dez. de 2028",
+      tag: "Cursando",
+    },
+    en: {
+      title: "Bachelor's degree in Information Systems",
+      desc: "PUC Minas, Betim, Brazil",
+      note: "to Dec 2028",
+      tag: "In progress",
+    },
+  },
+  {
+    id: "systems",
+    when: "2026",
+    pt: {
+      title: "Desenvolvimento de sistemas próprios",
+      desc: "APIs e aplicações full stack com testes automatizados, integração contínua e documentação.",
+      tag: "Projetos",
+    },
+    en: {
+      title: "Building my own systems",
+      desc: "APIs and full stack applications with automated tests, continuous integration and documentation.",
+      tag: "Projects",
+    },
+  },
+  {
+    id: "ctfl",
+    when: "2026",
+    highlight: true,
+    file: "/Certified_Tester_Foundation.pdf",
+    pt: {
+      title: "ISTQB Certified Tester Foundation Level (CTFL) 4.0",
+      desc: "Certificação internacional em teste de software, BSTQB",
+      note: "dezembro",
+    },
+    en: {
+      title: "ISTQB Certified Tester Foundation Level (CTFL) 4.0",
+      desc: "International software testing certification, BSTQB",
+      note: "December",
+    },
+  },
+];
 
 export const socials = {
   email: "daniel.meireles.pro@gmail.com",
