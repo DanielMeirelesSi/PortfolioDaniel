@@ -99,7 +99,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         <section className="case-part" key={section.title}>
           <h2>{section.title}</h2>
           {section.text && <p>{section.text}</p>}
-          {section.blocks?.map((block) => <Block key={block.type} block={block} />)}
+          {section.blocks?.map((block, i) => <Block key={i} block={block} />)}
         </section>
       ))}
 

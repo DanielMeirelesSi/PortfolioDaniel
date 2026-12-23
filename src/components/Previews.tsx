@@ -204,5 +204,5 @@ export default function Preview({ project }: { project: Project }) {
   if (project.id === "emailagent") return <EmailDemo />;
   if (!project.image) return null;
 
-  return <Image {...project.image} alt={project[lang].imageAlt ?? ""} sizes="(max-width: 760px) 100vw, 580px" />;
+  return <Image {...project.image} alt={project[lang].imageAlt ?? ""} unoptimized />;
 }
