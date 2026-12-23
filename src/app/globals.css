@@ -333,12 +333,20 @@ section { padding-block: clamp(44px, 6vw, 80px); }
   transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .arrow {
-  position: absolute; left: 0; top: -16px; z-index: 2; width: 32px; height: 32px;
+  position: absolute; left: 0; top: -16px; z-index: 2; width: 32px; height: 32px; padding: 0;
   display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff;
   box-shadow: 0 6px 18px rgba(36, 64, 255, 0.4); transform: translateY(var(--y, 60px));
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.arrow::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.arrow::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent);
+  pointer-events: none; animation: ping 2.2s ease-out infinite;
+}
+.arrow:hover { background: #1a2fd0; }
+@keyframes ping { 70%, 100% { opacity: 0; transform: scale(1.6); } }
 .edu-card {
+  scroll-margin: 24px; cursor: pointer;
   position: relative; display: grid; grid-template-columns: 120px 1fr auto; gap: 6px 22px; align-items: center;
   padding: 22px 24px; border: 1px solid var(--hair); border-radius: 16px; background: var(--panel);
   transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;

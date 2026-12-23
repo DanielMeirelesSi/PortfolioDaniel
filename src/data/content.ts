@@ -56,6 +56,7 @@ export interface UIStrings {
   aboutLead: string;
   aboutParas: string[];
   timelineTitle: string;
+  timelineNext: string;
   certLabel: string;
   langTitle: string;
   langName: string;
@@ -133,6 +134,7 @@ export const ui: Record<Lang, UIStrings> = {
       "Também conheço o outro lado da tela. Já lidei com atendimento, controle financeiro e suporte técnico, e isso me ajuda a construir pensando em quem vai usar e em quem vai manter.",
     ],
     timelineTitle: "Experiência e formação",
+    timelineNext: "Avançar para o próximo item",
     certLabel: "Ver certificado",
     langTitle: "Idiomas",
     langName: "Inglês",
@@ -211,6 +213,7 @@ export const ui: Record<Lang, UIStrings> = {
       "I also know the other side of the screen. I have handled customer service, financial control and technical support, which helps me build with both users and maintainers in mind.",
     ],
     timelineTitle: "Experience and education",
+    timelineNext: "Go to the next item",
     certLabel: "View certificate",
     langTitle: "Languages",
     langName: "English",
