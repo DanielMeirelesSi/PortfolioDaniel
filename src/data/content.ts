@@ -66,11 +66,10 @@ export interface UIStrings {
   skillsAll: string;
   contactTitle: string;
   contactLead: string;
+  contactSub: string;
   contactEmailBtn: string;
   contactLinkedinBtn: string;
   contactWhatsappBtn: string;
-  contactWaMsg: string;
-  contactFreela: string;
 }
 
 export const ui: Record<Lang, UIStrings> = {
@@ -144,12 +143,11 @@ export const ui: Record<Lang, UIStrings> = {
     skillsFilter: "Destacar por projeto",
     skillsAll: "Todas",
     contactTitle: "Contato",
-    contactLead: "Vamos conversar? Me mande um email ou me chame no LinkedIn para nos falarmos melhor.",
+    contactLead: "Procuro um time para construir, testar e evoluir software.",
+    contactSub: "Aberto a oportunidades em desenvolvimento e qualidade de software. Também avalio projetos freelance.",
     contactEmailBtn: "Enviar um email",
     contactLinkedinBtn: "Chamar no LinkedIn",
     contactWhatsappBtn: "Chamar no WhatsApp",
-    contactWaMsg: "Olá Daniel, vi seu portfólio e gostaria de conversar",
-    contactFreela: "Também estou disponível para projetos freelancer.",
   },
   en: {
     nav: ["Projects", "About", "Skills", "Contact"],
@@ -221,12 +219,11 @@ export const ui: Record<Lang, UIStrings> = {
     skillsFilter: "Highlight by project",
     skillsAll: "All",
     contactTitle: "Contact",
-    contactLead: "Let's talk? Send me an email or reach out on LinkedIn and we can chat.",
+    contactLead: "I am looking for a team to build, test and evolve software with.",
+    contactSub: "Open to opportunities in software development and quality. I also consider freelance projects.",
     contactEmailBtn: "Send an email",
     contactLinkedinBtn: "Message on LinkedIn",
     contactWhatsappBtn: "Message on WhatsApp",
-    contactWaMsg: "Hi Daniel, I saw your portfolio and would like to talk",
-    contactFreela: "I'm also available for freelance projects.",
   },
 };
 
