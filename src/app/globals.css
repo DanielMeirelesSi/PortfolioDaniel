@@ -147,7 +147,7 @@ section.in::after { bottom: 0; left: -26%; background: radial-gradient(closest-s
 
 .wrap {
   position: relative; isolation: isolate; min-height: min(calc(100svh - 86px), 760px);
-  display: flex; flex-direction: column; padding-block: 0; overflow-x: clip;
+  display: flex; flex-direction: column; padding-block: 0;
 }
 .grid-bg {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
