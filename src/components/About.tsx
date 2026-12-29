@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLang } from "@/context/lang";
+import RotatingWord from "./RotatingWord";
 import Timeline from "./Timeline";
 
 const LEVELS = [1, 2, 3];
@@ -19,8 +20,14 @@ export default function About() {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="photo">
-          <Image src="/new-profile-photo2.jpeg" alt="Daniel Meireles" width={960} height={1280} sizes="250px" quality={90} />
+        <div className="about-media">
+          <div className="photo">
+            <Image src="/new-profile-photo2.jpeg" alt="Daniel Meireles" width={960} height={1280} sizes="250px" quality={90} />
+          </div>
+          <p className="strengths">
+            <span>{t.strengthsLabel}</span>
+            <RotatingWord words={t.strengths} />
+          </p>
         </div>
       </div>
 

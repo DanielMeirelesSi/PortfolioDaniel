@@ -59,6 +59,8 @@ export interface UIStrings {
   aboutTitle: string;
   aboutLead: string;
   aboutParas: string[];
+  strengthsLabel: string;
+  strengths: string[];
   timelineTitle: string;
   timelineNext: string;
   certLabel: string;
@@ -136,6 +138,17 @@ export const ui: Record<Lang, UIStrings> = {
       ],
     },
     aboutTitle: "Sobre mim",
+    strengthsLabel: "Pontos fortes",
+    strengths: [
+      "Comprometimento",
+      "Organização",
+      "Aprendizado contínuo",
+      "Foco em resultado",
+      "Resolução de problemas",
+      "Proatividade",
+      "Trabalho em equipe",
+      "Comunicação",
+    ],
     aboutLead: "Gosto de entender o problema antes de escolher a solução",
     aboutParas: [
       "Trabalho com interface, API, banco de dados e entrega. Antes de dar uma funcionalidade por pronta, penso em como ela pode falhar: duas requisições ao mesmo tempo, uma resposta repetida, um dado que não deveria aparecer.",
@@ -219,6 +232,17 @@ export const ui: Record<Lang, UIStrings> = {
       ],
     },
     aboutTitle: "About me",
+    strengthsLabel: "Strengths",
+    strengths: [
+      "Commitment",
+      "Organization",
+      "Continuous learning",
+      "Result-oriented",
+      "Problem solving",
+      "Proactivity",
+      "Teamwork",
+      "Communication",
+    ],
     aboutLead: "I like to understand the problem before choosing the solution",
     aboutParas: [
       "I work across interface, API, database and delivery. Before calling a feature done, I think about how it can fail: two requests at once, a repeated response, data that should not be visible.",
