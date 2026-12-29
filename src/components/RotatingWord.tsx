@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Tone } from "@/data/content";
 
-const TONES = ["blue", "coral", "teal", "violet", "amber"];
+const TONES: Tone[] = ["blue", "coral", "teal", "violet", "amber"];
 
 export default function RotatingWord({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);

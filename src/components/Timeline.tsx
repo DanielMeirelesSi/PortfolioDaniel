@@ -78,7 +78,7 @@ export default function Timeline() {
       </button>
       {timeline.map((item, i) => {
         const c = item[lang];
-        const classes = ["edu-card", item.highlight && "key", i === active && "now", i <= active && "seen"];
+        const classes = ["edu-card", `tone-${item.tone}`, item.highlight && "key", i === active && "now", i <= active && "seen"];
         return (
           <article
             key={item.id}

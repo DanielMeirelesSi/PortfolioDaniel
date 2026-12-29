@@ -1,4 +1,5 @@
 export type Lang = "pt" | "en";
+export type Tone = "blue" | "teal" | "amber" | "coral" | "violet" | "green";
 
 export interface RaceDemoStrings {
   label: string;
@@ -298,6 +299,7 @@ export interface ProjectLocale {
 
 export interface Project {
   id: "serviceorder" | "emailagent" | "maisgrana" | "mediadownloader";
+  tone: Tone;
   tags: string[];
   repo: string;
   image?: { src: string; width: number; height: number };
@@ -346,6 +348,7 @@ export const featured: FeaturedProject = {
 export const projects: Project[] = [
   {
     id: "serviceorder",
+    tone: "amber",
     tags: ["Java", "Spring Boot", "PostgreSQL", "Flyway", "JUnit"],
     repo: "https://github.com/DanielMeirelesSi/ServiceOrder",
     pt: {
@@ -359,6 +362,7 @@ export const projects: Project[] = [
   },
   {
     id: "emailagent",
+    tone: "teal",
     tags: ["Node.js", "OAuth 2.0", "OpenAI", "Webhooks"],
     repo: "https://github.com/DanielMeirelesSi/Gmail_Agent_WhatsApp",
     pt: {
@@ -372,6 +376,7 @@ export const projects: Project[] = [
   },
   {
     id: "maisgrana",
+    tone: "green",
     tags: ["NestJS", "React", "MongoDB", "JWT", "Docker"],
     repo: "https://github.com/DanielMeirelesSi/MaisGrana",
     image: { src: "/mais-grana.jpg", width: 1100, height: 688 },
@@ -390,6 +395,7 @@ export const projects: Project[] = [
   },
   {
     id: "mediadownloader",
+    tone: "coral",
     tags: ["FastAPI", "React", "FFmpeg", "pytest", "Docker"],
     repo: "https://github.com/DanielMeirelesSi/Media-downloader",
     image: { src: "/media-downloader.jpg", width: 953, height: 517 },
@@ -624,6 +630,7 @@ export interface Tech {
 }
 
 export interface TechGroup {
+  tone: Tone;
   pt: string;
   en: string;
   items: Tech[];
@@ -631,6 +638,7 @@ export interface TechGroup {
 
 export const stack: TechGroup[] = [
   {
+    tone: "blue",
     pt: "Backend",
     en: "Backend",
     items: [
@@ -646,6 +654,7 @@ export const stack: TechGroup[] = [
     ],
   },
   {
+    tone: "coral",
     pt: "Frontend",
     en: "Frontend",
     items: [
@@ -661,6 +670,7 @@ export const stack: TechGroup[] = [
     ],
   },
   {
+    tone: "teal",
     pt: "Dados e infraestrutura",
     en: "Data and infrastructure",
     items: [
@@ -675,6 +685,7 @@ export const stack: TechGroup[] = [
     ],
   },
   {
+    tone: "green",
     pt: "Qualidade de software",
     en: "Software quality",
     items: [
@@ -688,6 +699,7 @@ export const stack: TechGroup[] = [
     ],
   },
   {
+    tone: "violet",
     pt: "APIs e segurança",
     en: "APIs and security",
     items: [
@@ -699,6 +711,7 @@ export const stack: TechGroup[] = [
     ],
   },
   {
+    tone: "amber",
     pt: "Ferramentas",
     en: "Tools",
     items: [
@@ -721,6 +734,7 @@ export interface TimelineLocale {
 
 export interface TimelineItem {
   id: string;
+  tone: Tone;
   when: string;
   highlight?: boolean;
   file?: string;
@@ -731,6 +745,7 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     id: "megapoint",
+    tone: "amber",
     when: "2020",
     pt: {
       title: "Mega Point Cell",
@@ -747,6 +762,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "degree",
+    tone: "blue",
     when: "2025",
     highlight: true,
     pt: {
@@ -764,6 +780,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "systems",
+    tone: "teal",
     when: "2026",
     pt: {
       title: "Desenvolvimento de sistemas próprios",
@@ -778,6 +795,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "ctfl",
+    tone: "violet",
     when: "2026",
     highlight: true,
     file: "/Certified_Tester_Foundation.pdf",

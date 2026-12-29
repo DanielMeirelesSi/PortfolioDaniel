@@ -56,7 +56,7 @@ export default function Projects() {
         {projects.map((p) => {
           const c = p[lang];
           return (
-            <article className="pcard" key={p.id}>
+            <article className={`pcard tone-${p.tone}`} key={p.id}>
               <div className="view">
                 <Preview project={p} />
               </div>

@@ -32,7 +32,7 @@ export default function Skills() {
 
       <div className="stack">
         {stack.map((group) => (
-          <div key={group.pt}>
+          <div className={`tone-${group.tone}`} key={group.pt}>
             <h3>{group[lang]}</h3>
             <div className="techs">
               {group.items.map((item) => {
