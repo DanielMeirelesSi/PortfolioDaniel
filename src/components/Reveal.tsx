@@ -1,51 +1,15 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import type { ElementType, ReactNode } from "react";
 
 interface RevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   delay?: number;
-  as?: keyof JSX.IntrinsicElements;
+  as?: ElementType;
 }
 
-export default function Reveal({ children, className = "", delay = 0, as = "div" }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setInView(true);
-      return;
-    }
-
-    const ob = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setInView(true);
-            ob.disconnect();
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-    ob.observe(el);
-    return () => ob.disconnect();
-  }, []);
-
-  const Tag = as as any;
-
+export default function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: RevealProps) {
   return (
-    <Tag
-      ref={ref}
-      className={`rvl ${inView ? "in" : ""} ${className}`.trim()}
-      style={{ transitionDelay: inView ? `${delay}s` : "0s" }}
-    >
+    <Tag className={`rise ${className}`.trim()} style={delay ? { animationDelay: `${delay}s` } : undefined}>
       {children}
     </Tag>
   );

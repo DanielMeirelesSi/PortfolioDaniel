@@ -1,7 +1,3 @@
 export default function Footer() {
-  return (
-    <footer>
-      <span>© 2026 Daniel Meireles</span>
-    </footer>
-  );
+  return <footer className="in">© 2026 Daniel Meireles</footer>;
 }

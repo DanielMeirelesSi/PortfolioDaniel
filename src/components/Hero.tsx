@@ -1,87 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useLang } from "@/context/lang";
-import { socials } from "@/data/content";
-import Nav from "./Nav";
+import { socials, ticker } from "@/data/content";
 import Blob from "./Blob";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
-
-const TICKER: { label: string; bold?: boolean }[] = [
-  { label: "C#", bold: true },
-  { label: "ASP.NET Core" },
-  { label: "Entity Framework" },
-  { label: "NestJS", bold: true },
-  { label: "Node.js" },
-  { label: "React" },
-  { label: "MySQL" },
-  { label: "MongoDB" },
-  { label: "Docker", bold: true },
-  { label: "APIs REST" },
-  { label: "Git" },
-];
+import { GitHubIcon, LinkedInIcon } from "./Icons";
+import Reveal from "./Reveal";
+import RotatingWord from "./RotatingWord";
 
 function Track() {
-  const row = TICKER.map((item, i) => (
-    <span key={`t-${i}`}>
-      <span>{item.bold ? <b>{item.label}</b> : item.label}</span>
+  const row = ticker.map((label) => (
+    <span key={label}>
+      {label}
       <i>/</i>
     </span>
   ));
   return (
     <div className="track">
-      {row}
-      {row}
+      <span>{row}</span>
+      <span>{row}</span>
     </div>
   );
 }
 
 export default function Hero() {
   const { t } = useLang();
-  const [wi, setWi] = useState(0);
-  const [out, setOut] = useState(false);
-
-  useEffect(() => {
-    setWi(0);
-  }, [t]);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const id = setInterval(() => {
-      setOut(true);
-      setTimeout(() => {
-        setWi((w) => (w + 1) % t.roleWords.length);
-        setOut(false);
-      }, 350);
-    }, 2600);
-    return () => clearInterval(id);
-  }, [t.roleWords.length]);
 
   return (
-    <div className="wrap">
+    <div className="wrap in" id="inicio">
       <div className="grid-bg" />
-
       <Blob />
-      <Nav />
 
-      <main className="hero">
-        <p className="eyebrow rise d2">
-          {t.rolePrefix} <span className={`rot ${out ? "out" : ""}`}>{t.roleWords[wi]}</span>
-        </p>
-        <h1 className="name rise d3">Daniel Meireles</h1>
-
-        <div className="hero-socials rise d4">
-          <a className="social-btn" href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <div className="hero">
+        <Reveal as="p" className="eyebrow">
+          {t.rolePrefix} <RotatingWord words={t.roleWords} />
+        </Reveal>
+        <Reveal as="h1" className="name" delay={0.1}>
+          Daniel Meireles
+        </Reveal>
+        <Reveal className="hero-socials" delay={0.2}>
+          <a className="social-btn" href={socials.github} aria-label="GitHub">
             {GitHubIcon}
           </a>
-          <a className="social-btn" href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a className="social-btn" href={socials.linkedin} aria-label="LinkedIn">
             {LinkedInIcon}
           </a>
-        </div>
-      </main>
+        </Reveal>
+      </div>
 
-      <div className="ticker rise d4">
+      <div className="ticker" aria-hidden="true">
         <Track />
       </div>
     </div>

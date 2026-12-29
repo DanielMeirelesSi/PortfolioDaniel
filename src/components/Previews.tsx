@@ -1,195 +1,208 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/context/lang";
 import type { Project } from "@/data/content";
 
-export default function Preview({ id }: { id: Project["id"] }) {
-  if (id === "orderflow") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Catalog &amp; Inventory</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-api">
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/products
-            </div>
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/inventory/products/{"{id}"}
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/inventory/products/{"{id}"}/receipts
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+type Result = "" | "ok" | "no";
 
-  if (id === "kmcontrol") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Dashboard · frota</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-bars">
-            <div className="pv-bar" style={{ height: "48%" }} />
-            <div className="pv-bar acc" style={{ height: "82%" }} />
-            <div className="pv-bar" style={{ height: "60%" }} />
-            <div className="pv-bar" style={{ height: "72%" }} />
-            <div className="pv-bar acc" style={{ height: "40%" }} />
-            <div className="pv-bar" style={{ height: "66%" }} />
-          </div>
-        </div>
-      </div>
-    );
-  }
+interface Race {
+  phase: "idle" | "sending" | "safe" | "race";
+  a: Result;
+  b: Result;
+  stock: number;
+}
 
-  if (id === "maisgrana") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Dashboard financeiro</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-bars">
-            <div className="pv-bar" style={{ height: "40%" }} />
-            <div className="pv-bar" style={{ height: "64%" }} />
-            <div className="pv-bar acc" style={{ height: "90%" }} />
-            <div className="pv-bar" style={{ height: "52%" }} />
-            <div className="pv-bar" style={{ height: "74%" }} />
-            <div className="pv-bar acc" style={{ height: "38%" }} />
-          </div>
-        </div>
-      </div>
-    );
-  }
+const IDLE: Race = { phase: "idle", a: "", b: "", stock: 1 };
 
-if (id === "internal") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">API · chamados</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-api">
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/tickets
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/tickets
-            </div>
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/tickets/{"{id}"}
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">PATCH</span> /api/tickets/{"{id}"}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+export function RaceDemo() {
+  const { t, lang } = useLang();
+  const d = t.raceDemo;
+  const [controlled, setControlled] = useState(false);
+  const [race, setRace] = useState(IDLE);
+  const timer = useRef<number>();
 
-  if (id === "banqueiro") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Alocação de recursos</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-grid">
-            {["acc", "", "", "acc", "", "", "", "acc", "", "acc", "", "", "", "acc", "", "", "acc", "", "", "", "acc", "", "acc", ""].map((cell, i) => (
-              <div key={i} className={`pv-cell ${cell}`} />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const reset = () => {
+    window.clearTimeout(timer.current);
+    setRace(IDLE);
+  };
 
-  if (id === "emailagent") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Agente · WhatsApp</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-chat">
-            <div className="pv-bub inb">resumo dos emails de hoje</div>
-            <div className="pv-bub out">3 novos: 1 do banco, 2 do trabalho</div>
-            <div className="pv-bub inb">algum urgente?</div>
-            <div className="pv-bub out">sim, reunião remarcada às 15h</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    setRace(IDLE);
+    return () => window.clearTimeout(timer.current);
+  }, [lang]);
 
-    if (id === "serviceorder") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">API · ordens de serviço</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-api">
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/customers
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/customers
-            </div>
-            <div className="pv-row">
-              <span className="pv-m g">GET</span> /api/orders
-            </div>
-            <div className="pv-row">
-              <span className="pv-m">POST</span> /api/orders
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const selectMode = (value: boolean) => {
+    setControlled(value);
+    reset();
+  };
 
-  if (id === "estacionamento") {
-    return (
-      <div className="pv">
-        <div className="pv-top">
-          <span className="lbl">Terminal Java</span>
-        </div>
-        <div className="pv-body">
-          <div className="pv-chat">
-            <div className="pv-bub inb">1 - Registrar entrada</div>
-            <div className="pv-bub inb">2 - Registrar saída</div>
-            <div className="pv-bub out">Placa ABC1D23 · 1h20 · R$ 10,00</div>
-            <div className="pv-bub inb">Faturamento: R$ 45,00</div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const send = () => {
+    if (race.phase === "sending") return;
+    setRace({ ...IDLE, phase: "sending" });
+    timer.current = window.setTimeout(() => {
+      if (!controlled) {
+        setRace({ phase: "race", a: "ok", b: "ok", stock: -1 });
+        return;
+      }
+      const aWins = Math.random() < 0.5;
+      setRace({ phase: "safe", a: aWins ? "ok" : "no", b: aWins ? "no" : "ok", stock: 0 });
+    }, 1000);
+  };
+
+  const label = (result: Result) => (result === "ok" ? d.confirmed : result === "no" ? d.soldOut : d.wants);
 
   return (
-    <div className="pv">
-      <div className="pv-top">
-        <span className="lbl">API · ingressos</span>
+    <div className="demo">
+      <div className="mode" role="group" aria-label={d.label}>
+        <button type="button" aria-pressed={!controlled} onClick={() => selectMode(false)}>
+          {d.off}
+        </button>
+        <button type="button" aria-pressed={controlled} onClick={() => selectMode(true)}>
+          {d.on}
+        </button>
       </div>
-      <div className="pv-body">
-        <div className="pv-api">
-          <div className="pv-row">
-            <span className="pv-m g">GET</span> /api/sessoes
-          </div>
-          <div className="pv-row">
-            <span className="pv-m">POST</span> /api/ingressos/comprar
-          </div>
-          <div className="pv-row">
-            <span className="pv-m g">GET</span> /api/sessoes/{"{id}"}/assentos
-          </div>
-          <div className="pv-row">
-            <span className="pv-m g">GET</span> /api/filmes
-          </div>
+      <div className={race.phase === "sending" ? "race go" : "race"}>
+        <div className="who" data-result={race.a}>
+          <b>{d.orderA}</b>
+          <span>{label(race.a)}</span>
         </div>
+        <div className="num" data-bad={race.stock < 0}>
+          {d.available}
+          <output>{race.stock}</output>
+        </div>
+        <div className="who" data-result={race.b}>
+          <b>{d.orderB}</b>
+          <span>{label(race.b)}</span>
+        </div>
+      </div>
+      <p className="res" role="status">
+        {d[race.phase]}
+      </p>
+      <button type="button" className="cta" aria-disabled={race.phase === "sending"} onClick={send}>
+        {d.send}
+      </button>
+    </div>
+  );
+}
+
+const NEXT_STEPS = [[1], [2], [3, 5], [4, 5], [], []];
+
+interface OrderLog {
+  kind: "hint" | "opened" | "same" | "accepted" | "rejected" | "closed";
+  from: number;
+  to: number;
+}
+
+const HINT: OrderLog = { kind: "hint", from: 0, to: 0 };
+
+function OrderDemo() {
+  const { t, lang } = useLang();
+  const d = t.orderDemo;
+  const [current, setCurrent] = useState(0);
+  const [past, setPast] = useState<number[]>([]);
+  const [log, setLog] = useState(HINT);
+
+  useEffect(() => setLog(HINT), [lang]);
+
+  const select = (to: number) => {
+    const closed = NEXT_STEPS[current].length === 0;
+    const entry = (kind: OrderLog["kind"]) => setLog({ kind, from: current, to });
+
+    if (closed && to === 0) {
+      setCurrent(0);
+      setPast([]);
+      entry("opened");
+    } else if (to === current) {
+      entry("same");
+    } else if (NEXT_STEPS[current].includes(to)) {
+      setPast([...past, current]);
+      setCurrent(to);
+      entry("accepted");
+    } else {
+      entry(closed ? "closed" : "rejected");
+    }
+  };
+
+  let message = d[log.kind].replace("{a}", d.steps[log.from]).replace("{b}", d.steps[log.to]);
+  if (log.kind === "accepted" && NEXT_STEPS[log.to].length === 0) message += ` ${d.restart}`;
+
+  return (
+    <div className="pad">
+      <div className="states" role="group" aria-label={d.label}>
+        {d.steps.map((step, i) => (
+          <button
+            type="button"
+            key={step}
+            className={past.includes(i) ? "past" : undefined}
+            aria-current={i === current ? "step" : undefined}
+            onClick={() => select(i)}
+          >
+            {step}
+          </button>
+        ))}
+      </div>
+      <small role="status">{message}</small>
+    </div>
+  );
+}
+
+function EmailDemo() {
+  const { t } = useLang();
+  const d = t.emailDemo;
+  const [active, setActive] = useState(0);
+  const [lit, setLit] = useState(0);
+  const [answered, setAnswered] = useState(true);
+  const timers = useRef<number[]>([]);
+
+  const clear = () => timers.current.forEach((id) => window.clearTimeout(id));
+
+  useEffect(() => clear, []);
+
+  const ask = (index: number) => {
+    clear();
+    setActive(index);
+    setLit(0);
+    setAnswered(false);
+    timers.current = d.steps.map((_, i) =>
+      window.setTimeout(() => {
+        setLit(i + 1);
+        if (i === d.steps.length - 1) setAnswered(true);
+      }, i * 280)
+    );
+  };
+
+  return (
+    <div className="pad">
+      <ol className="steps">
+        {d.steps.map((step, i) => (
+          <li key={step} className={i < lit ? "lit" : undefined}>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <p className="bub me">{d.replies[active].command}</p>
+      <p className="bub" role="status">
+        {answered ? d.replies[active].answer : "..."}
+      </p>
+      <div className="cmds" role="group" aria-label={d.label}>
+        {d.replies.map((reply, i) => (
+          <button type="button" key={reply.command} onClick={() => ask(i)}>
+            {reply.command}
+          </button>
+        ))}
       </div>
     </div>
   );
+}
+
+export default function Preview({ project }: { project: Project }) {
+  const { lang } = useLang();
+
+  if (project.id === "serviceorder") return <OrderDemo />;
+  if (project.id === "emailagent") return <EmailDemo />;
+  if (!project.image) return null;
+
+  return <Image {...project.image} alt={project[lang].imageAlt ?? ""} unoptimized />;
 }

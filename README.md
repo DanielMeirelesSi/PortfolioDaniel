@@ -2,7 +2,7 @@
 
 Personal portfolio built to present projects, technical background and contact links.
 
-The website is a single-page Next.js application with light and dark themes, Portuguese and English content, animated sections and project previews.
+The website is a Next.js application with dark (default) and light themes, Portuguese and English content, interactive project demos and a case study page for OrderFlow.
 
 ## Tech stack
 
@@ -45,18 +45,40 @@ src/
 public/         Images, CV files and other static assets
 ```
 
-The homepage is composed in `src/app/page.tsx`. Global providers are nested in `src/components/Providers.tsx`; the page sections consume those providers through the components under `src/components/`.
+Routes:
+
+| Route | Content |
+| --- | --- |
+| `/` | Hero, projects, about, timeline, languages, technical skills and contact. |
+| `/projetos/[slug]` | Case study page, generated at build time from `caseStudies`. Currently `/projetos/orderflow`. |
+
+The homepage is composed in `src/app/page.tsx`. The header, footer and global providers are in `src/app/layout.tsx`.
+
+| Component | Purpose |
+| --- | --- |
+| `Hero`, `Blob`, `Reveal` | Opening section, glass shape that drifts and reacts to the pointer, and entrance animation. |
+| `Projects`, `Previews` | Featured project, project cards and the three interactive demos. |
+| `About`, `Timeline` | Introduction, timeline with an arrow that follows the scroll and advances on click, and languages. |
+| `Skills` | Technical skills with highlight by project. |
+| `CaseStudyView` | Renders any entry of `caseStudies`. |
+
+The demos run only in the browser. They simulate the rules of each project and do not call the real APIs.
 
 ## Maintaining portfolio content
 
 The main content is managed in `src/data/content.ts`:
 
-- UI strings are stored in `ui.pt` and `ui.en`.
-- Each project has Portuguese and English descriptions, categories, tags, status and repository/site links.
-- Social links and CV paths are stored in `socials`.
-- Project images use paths relative to `public/`.
+- UI strings, including the demo texts, are stored in `ui.pt` and `ui.en`.
+- `featured` holds the highlighted project and `projects` holds the cards.
+- `timeline` holds experience, education and certification.
+- `stack` lists the technologies. The `usedIn` field links each one to the projects in `skillProjects`.
+- `caseStudies` holds the case study pages.
+- Social links and CV paths are stored in `socials`. The resume button opens the file that matches the current language.
+- Images and icons use paths relative to `public/`.
 
-When changing a project, review its links, both language descriptions and its image path together. The UI falls back to a generated preview when an image fails to load.
+To add a case study, append an entry to `caseStudies` with a unique `slug` and both languages. Each section accepts text and any of these blocks: `flow`, `decisions`, `code`, `bars` and `pipeline`. The page is created at `/projetos/<slug>`.
+
+When changing a project, review its links, both language versions and its image together.
 
 Theme and language preferences are stored in the browser's `localStorage`; they are not route-based locales or server-side user settings.
 

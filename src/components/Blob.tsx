@@ -2,79 +2,69 @@
 
 import { useEffect, useRef } from "react";
 
+const PULL_RADIUS = 300;
+
 export default function Blob() {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const bw = wrapRef.current;
-    if (!bw) return;
+    const blob = wrapRef.current;
+    const area = blob?.parentElement;
+    if (!blob || !area) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      bw.style.transform = "translate(-50%, -50%)";
-      return;
-    }
+    const position = { x: 0, y: 0 };
+    let pointer: { x: number; y: number } | null = null;
+    let time = 0;
+    let frame = 0;
 
-    let vw = window.innerWidth;
-    let vh = window.innerHeight;
-    let bx = 0;
-    let by = 0;
-    let px = 0;
-    let py = 0;
-    let pactive = false;
-    let t = 0;
-    let raf = 0;
+    const move = () => {
+      const { clientWidth: w, clientHeight: h } = area;
+      time += 0.016;
+      let x = Math.sin(time * 0.24) * w * 0.26 + Math.sin(time * 0.13) * w * 0.09;
+      let y = Math.cos(time * 0.19) * h * 0.22 + Math.cos(time * 0.11) * h * 0.08;
 
-    const onResize = () => {
-      vw = window.innerWidth;
-      vh = window.innerHeight;
+      if (pointer) {
+        const dx = pointer.x - position.x;
+        const dy = pointer.y - position.y;
+        const pull = Math.max(0, 1 - Math.hypot(dx, dy) / PULL_RADIUS) * 0.75;
+        x += dx * pull;
+        y += dy * pull;
+      }
+
+      position.x += (x - position.x) * 0.05;
+      position.y += (y - position.y) * 0.05;
+      blob.style.transform = `translate(-50%, -50%) translate(${position.x.toFixed(1)}px, ${position.y.toFixed(1)}px)`;
+      frame = requestAnimationFrame(move);
     };
+
     const onMove = (e: PointerEvent) => {
-      px = e.clientX - vw / 2;
-      py = e.clientY - vh / 2;
-      pactive = true;
+      const r = area.getBoundingClientRect();
+      pointer = { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
     };
     const onLeave = () => {
-      pactive = false;
+      pointer = null;
     };
 
-    window.addEventListener("resize", onResize);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerleave", onLeave);
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(move);
+    });
 
-    const frame = () => {
-      t += 0.016;
-      let gx = Math.sin(t * 0.24) * vw * 0.26 + Math.sin(t * 0.13) * vw * 0.09;
-      let gy = Math.cos(t * 0.19) * vh * 0.22 + Math.cos(t * 0.11) * vh * 0.08;
-      if (pactive) {
-        const dx = px - bx;
-        const dy = py - by;
-        const dist = Math.hypot(dx, dy);
-        const R = 300;
-        if (dist < R) {
-          const pull = (1 - dist / R) * 0.75;
-          gx += dx * pull;
-          gy += dy * pull;
-        }
-      }
-      bx += (gx - bx) * 0.05;
-      by += (gy - by) * 0.05;
-      bw.style.transform = `translate(-50%, -50%) translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px)`;
-      raf = requestAnimationFrame(frame);
-    };
-    frame();
-
+    visibility.observe(area);
+    area.addEventListener("pointermove", onMove);
+    area.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
+      visibility.disconnect();
+      cancelAnimationFrame(frame);
+      area.removeEventListener("pointermove", onMove);
+      area.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
     <>
-      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%">
           <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="noise" />
           <feGaussianBlur in="noise" stdDeviation="1.2" result="blurred" />
@@ -88,7 +78,7 @@ export default function Blob() {
         </filter>
       </svg>
 
-      <div className="blob-wrap" ref={wrapRef}>
+      <div className="blob-wrap" ref={wrapRef} aria-hidden="true">
         <div className="blob" />
       </div>
     </>
