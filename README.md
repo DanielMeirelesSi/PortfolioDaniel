@@ -2,7 +2,7 @@
 
 Personal portfolio built to present projects, technical background and contact links.
 
-The website is a Next.js application with light and dark themes, Portuguese and English content, interactive project demos and a case study page for OrderFlow.
+The website is a Next.js application with dark (default) and light themes, Portuguese and English content, interactive project demos and a case study page for OrderFlow.
 
 ## Tech stack
 
