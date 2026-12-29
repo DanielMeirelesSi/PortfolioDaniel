@@ -48,6 +48,10 @@ export interface UIStrings {
   projectsSub: string;
   caseLabel: string;
   repoLabel: string;
+  featuredLabel: string;
+  othersLabel: string;
+  moreTitle: string;
+  moreText: string;
   allProjects: string;
   raceDemo: RaceDemoStrings;
   orderDemo: OrderDemoStrings;
@@ -90,6 +94,10 @@ export const ui: Record<Lang, UIStrings> = {
     projectsSub: "Cada um começa com um problema. Mexa nas demonstrações para ver como a solução se comporta.",
     caseLabel: "Ler estudo de caso",
     repoLabel: "Repositório",
+    featuredLabel: "Projeto em destaque",
+    othersLabel: "Outros projetos",
+    moreTitle: "Quer ver mais?",
+    moreText: "O código destes e de outros projetos está no meu GitHub.",
     allProjects: "Ver todos no GitHub",
     raceDemo: {
       label: "Modo da simulação",
@@ -169,6 +177,10 @@ export const ui: Record<Lang, UIStrings> = {
     projectsSub: "Each one starts with a problem. Try the demos to see how the solution behaves.",
     caseLabel: "Read case study",
     repoLabel: "Repository",
+    featuredLabel: "Featured project",
+    othersLabel: "Other projects",
+    moreTitle: "Want to see more?",
+    moreText: "The code for these and other projects is on my GitHub.",
     allProjects: "See all on GitHub",
     raceDemo: {
       label: "Simulation mode",

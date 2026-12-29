@@ -12,7 +12,7 @@ function Featured() {
   return (
     <article className="feat">
       <div className="ftxt">
-        <h3>{c.title}</h3>
+        <h4>{c.title}</h4>
         <p>{c.desc}</p>
         <p className="facts">
           {c.facts.map((f) => (
@@ -48,8 +48,10 @@ export default function Projects() {
       <h2 className="sec-title">{t.projectsTitle}</h2>
       <p className="sub">{t.projectsSub}</p>
 
+      <h3 className="plabel">{t.featuredLabel}</h3>
       <Featured />
 
+      <h3 className="plabel">{t.othersLabel}</h3>
       <div className="pgrid">
         {projects.map((p) => {
           const c = p[lang];
@@ -59,7 +61,7 @@ export default function Projects() {
                 <Preview project={p} />
               </div>
               <div className="pbody">
-                <h3>{c.title}</h3>
+                <h4>{c.title}</h4>
                 <p>{c.desc}</p>
                 {c.award && <p className="award">{c.award}</p>}
                 <ul className="ptags">
@@ -74,13 +76,14 @@ export default function Projects() {
             </article>
           );
         })}
+        <div className="pmore">
+          <h4>{t.moreTitle}</h4>
+          <p>{t.moreText}</p>
+          <a className="showbtn" href={socials.github}>
+            {t.allProjects}
+          </a>
+        </div>
       </div>
-
-      <p className="all">
-        <a className="showbtn" href={socials.github}>
-          {t.allProjects}
-        </a>
-      </p>
     </section>
   );
 }
