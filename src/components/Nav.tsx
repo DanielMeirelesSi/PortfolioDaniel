@@ -47,10 +47,15 @@ export default function Nav() {
           </Link>
         ))}
         <a href={socials.cv[lang]}>{t.nav[SECTIONS.length]}</a>
+        <div className="lang-menu">
+          <LangToggle />
+        </div>
       </nav>
       <div className="tools">
         <ThemeToggle />
-        <LangToggle />
+        <div className="lang-bar">
+          <LangToggle />
+        </div>
         <button
           type="button"
           className="burger"

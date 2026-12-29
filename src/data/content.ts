@@ -42,6 +42,8 @@ export interface UIStrings {
   menuLabel: string;
   toLight: string;
   toDark: string;
+  lightMode: string;
+  darkMode: string;
   langLabel: string;
   rolePrefix: string;
   roleWords: string[];
@@ -90,6 +92,8 @@ export const ui: Record<Lang, UIStrings> = {
     menuLabel: "Menu",
     toLight: "Mudar para modo claro",
     toDark: "Mudar para modo escuro",
+    lightMode: "Modo claro",
+    darkMode: "Modo escuro",
     langLabel: "Mudar idioma",
     rolePrefix: "Desenvolvedor de",
     roleWords: ["Sistemas", "APIs", "Automações", "Soluções"],
@@ -184,6 +188,8 @@ export const ui: Record<Lang, UIStrings> = {
     menuLabel: "Menu",
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
+    lightMode: "Light mode",
+    darkMode: "Dark mode",
     langLabel: "Change language",
     rolePrefix: "Developer of",
     roleWords: ["Systems", "APIs", "Automation", "Solutions"],

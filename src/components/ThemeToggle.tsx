@@ -17,6 +17,7 @@ export default function ThemeToggle() {
       onClick={toggle}
     >
       {isDark ? SunIcon : MoonIcon}
+      <span>{isDark ? t.lightMode : t.darkMode}</span>
     </button>
   );
 }
